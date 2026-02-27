@@ -1,0 +1,3154 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="복잡한 수식 대신 실생활 데이터로 인사이트를 발견하는 눈을 키우는, 고등학생을 위한 데이터 분석 입문 교육자료입니다. 코딩 경험이 전혀 없는 학생도 구글 코랩에서 직접 실습하며 단계적으로 데이터 분석 역량을 쌓아갈 수 있도록 설계되었습니다.">
+      
+      
+        <meta name="author" content="Created with EduFlow">
+      
+      
+      
+        <link rel="prev" href="../chapter09/">
+      
+      
+        <link rel="next" href="../chapter11/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>종합 실습 ① — 우리 반 설문조사 분석기 만들기 - Hello Data World</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-10-1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Hello Data World" class="md-header__button md-logo" aria-label="Hello Data World" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hello Data World
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              종합 실습 ① — 우리 반 설문조사 분석기 만들기
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter12/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter16/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter19/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Hello Data World" class="md-nav__button md-logo" aria-label="Hello Data World" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hello Data World
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터, 이미 우리 곁에 있다
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구글 코랩, 나의 첫 번째 실험실
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터는 어떤 모습일까? — 데이터의 종류와 형태
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형 — 데이터를 담는 상자
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트 — 데이터를 한 줄로 정리하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문 — 데이터로 판단하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문 — 데이터를 하나하나 살펴보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    딕셔너리 — 이름표가 있는 데이터 묶음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수 — 반복되는 작업을 한 방에!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    종합 실습 ① — 우리 반 설문조사 분석기 만들기
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    종합 실습 ① — 우리 반 설문조사 분석기 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 왜 이걸 배우나요?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 딕셔너리 리스트 — 데이터를 구조화하는 방법
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 빈도 집계 — 반복문 + 조건문 + 딕셔너리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 3: 함수로 분석 코드 정리하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 4: 최댓값 찾기 — 가장 인기 있는 항목 구하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기: 설문조사 분석기 만들기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기: 설문조사 분석기 만들기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 설문 데이터 준비하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 특정 항목의 모든 응답 모아보기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 빈도 집계 함수 만들기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 가장 인기 있는 항목 찾기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 조건부 검색 — 특정 조건의 학생 찾기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: 결과 보고서 출력 함수 만들기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 전체 코드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ 프로그램 전체 구조
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 자주 하는 실수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 자주 하는 실수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 1: 딕셔너리 키 이름 오타
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 2: 빈도 집계에서 초기값 설정 빠뜨리기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 3: 함수에서 return 빠뜨리기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 4: 리스트 인덱스와 딕셔너리 키 혼동
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 스스로 점검하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 스스로 점검하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        심화 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 정리하기: 이번 장에서 배운 핵심
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 더 해보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 더 해보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 1: 사용자 입력 받기 (⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 2: 교차 분석 (⭐⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 3: 파일에서 데이터 읽기 (⭐⭐⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    종합 실습 ② — 나만의 영화 평점 분석기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pandas 첫 만남 — 데이터를 표로 다루기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 선택과 필터링 — 원하는 것만 쏙 뽑기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 정렬과 그룹화 — 패턴을 발견하는 눈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV 파일 불러오기 — 현실 세계의 데이터와 만나기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 번째 그래프 — 막대그래프와 선 그래프
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    다양한 그래프 — 데이터에 맞는 옷 입히기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pandas + matplotlib 콤보 — 실전 데이터 시각화
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 준비 — 좋은 질문이 좋은 분석을 만든다
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 실전 — 분석하고 시각화하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 마무리 — 나의 첫 데이터 스토리 발표하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 왜 이걸 배우나요?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 딕셔너리 리스트 — 데이터를 구조화하는 방법
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 빈도 집계 — 반복문 + 조건문 + 딕셔너리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 3: 함수로 분석 코드 정리하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 4: 최댓값 찾기 — 가장 인기 있는 항목 구하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기: 설문조사 분석기 만들기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기: 설문조사 분석기 만들기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 설문 데이터 준비하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 특정 항목의 모든 응답 모아보기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 빈도 집계 함수 만들기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 가장 인기 있는 항목 찾기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 조건부 검색 — 특정 조건의 학생 찾기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: 결과 보고서 출력 함수 만들기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 전체 코드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ 프로그램 전체 구조
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 자주 하는 실수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 자주 하는 실수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 1: 딕셔너리 키 이름 오타
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 2: 빈도 집계에서 초기값 설정 빠뜨리기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-return" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 3: 함수에서 return 빠뜨리기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 4: 리스트 인덱스와 딕셔너리 키 혼동
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 스스로 점검하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 스스로 점검하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        심화 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 정리하기: 이번 장에서 배운 핵심
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 더 해보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 더 해보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 1: 사용자 입력 받기 (⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 2: 교차 분석 (⭐⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 3: 파일에서 데이터 읽기 (⭐⭐⭐)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-10-1">Chapter 10. 종합 실습 ① — 우리 반 설문조사 분석기 만들기<a class="headerlink" href="#chapter-10-1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기</strong></p>
+</blockquote>
+<hr />
+<h2 id="_1">🎯 이 장에서 배우는 것<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 리스트와 딕셔너리를 조합하여 설문 데이터를 구조화할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 반복문과 조건문을 활용하여 항목별 빈도를 집계할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 함수를 사용하여 분석 코드를 정리하고 재사용할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 지금까지 배운 변수·리스트·딕셔너리·조건문·반복문·함수를 하나의 프로젝트에서 종합할 수 있다</li>
+</ul>
+<hr />
+<h2 id="_2">💡 왜 이걸 배우나요?<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>여러분은 지금까지 변수, 리스트, 딕셔너리, 조건문, 반복문, 함수를 <strong>각각</strong> 배웠습니다. 마치 레고 블록을 하나씩 살펴본 것과 같죠. 하지만 레고의 진짜 재미는 <strong>블록을 조합하여 무언가를 완성</strong>할 때 시작됩니다.</p>
+<p>이번 장에서는 "우리 반 설문조사 분석기"라는 <strong>미니 프로젝트</strong>를 처음부터 끝까지 만들어봅니다. 현실에서도 설문조사 결과를 분석하는 일은 매우 흔합니다. 학교 행사 기획, 반 회의, 동아리 활동 — 어디서든 "몇 명이 이걸 선택했지?", "가장 인기 있는 건 뭐지?"라는 질문이 등장하죠.</p>
+<p>이 프로젝트를 완성하면 <strong>"나는 배운 것들을 연결해서 실제로 쓸 수 있다!"</strong> 라는 자신감을 얻게 됩니다. 이것이 바로 이번 장의 핵심 목표입니다.</p>
+<blockquote>
+<p>🧩 <strong>생각해보기:</strong> 여러분이 반 친구 30명에게 "좋아하는 과목", "취미", "장래 희망"을 물었다고 상상해보세요. 종이 30장을 한 장씩 넘기며 세는 것과, 프로그램이 자동으로 집계해주는 것 — 어느 쪽이 더 빠르고 정확할까요?</p>
+</blockquote>
+<hr />
+<h2 id="_3">📚 핵심 개념<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>이번 장에서 새로운 문법을 배우지는 않습니다. 대신, <strong>이미 배운 4가지 개념을 조합하는 방법</strong>에 집중합니다.</p>
+<h3 id="1">개념 1: 딕셔너리 리스트 — 데이터를 구조화하는 방법<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><strong>1) 비유로 시작</strong></p>
+<p>학생 한 명의 설문 응답지를 떠올려보세요. 응답지에는 "이름: 김민수", "좋아하는 과목: 수학", "취미: 축구"처럼 <strong>항목 이름</strong>과 <strong>응답 값</strong>이 짝을 이루고 있습니다. 이 한 장의 응답지가 바로 <strong>딕셔너리</strong> 하나입니다.</p>
+<p>그리고 반 전체의 응답지 30장을 순서대로 쌓아놓은 것이 <strong>리스트</strong> 입니다. 즉, <strong>딕셔너리 리스트</strong>란 "응답지 묶음"과 같습니다.</p>
+<p><strong>2) 정확한 정의</strong></p>
+<p><strong>딕셔너리 리스트(List of Dictionaries)</strong> 란 여러 개의 딕셔너리를 하나의 리스트 안에 담은 데이터 구조입니다. 각 딕셔너리가 동일한 키(key)를 가지면, 마치 표(table)처럼 데이터를 정리할 수 있습니다.</p>
+<p><strong>3) 예시로 확인</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 학생 한 명의 응답 = 딕셔너리 하나</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">student1</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;김민수&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">}</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">student2</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;이서연&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">}</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># 반 전체 응답 = 딕셔너리들의 리스트</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">responses</span> <span class="o">=</span> <span class="p">[</span><span class="n">student1</span><span class="p">,</span> <span class="n">student2</span><span class="p">]</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># 첫 번째 학생의 이름 접근</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">responses</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span>  <span class="c1"># 김민수</span>
+</span></code></pre></div>
+<div class="mermaid">graph LR
+    A["responses (리스트)"] --&gt; B["[0] 딕셔너리&lt;br/&gt;이름: 김민수&lt;br/&gt;과목: 수학&lt;br/&gt;취미: 축구"]
+    A --&gt; C["[1] 딕셔너리&lt;br/&gt;이름: 이서연&lt;br/&gt;과목: 영어&lt;br/&gt;취미: 독서"]
+    A --&gt; D["[2] ..."]</div>
+<blockquote>
+<p>📌 <strong>알아보기:</strong> <code>responses[0]</code>은 리스트의 첫 번째 요소(딕셔너리)를 꺼냅니다. 거기에 <code>["이름"]</code>을 붙이면 그 딕셔너리에서 "이름" 키의 값을 꺼냅니다. <strong>대괄호 두 번</strong> — 이 패턴을 기억하세요!</p>
+</blockquote>
+<hr />
+<h3 id="2">개념 2: 빈도 집계 — 반복문 + 조건문 + 딕셔너리<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><strong>1) 비유로 시작</strong></p>
+<p>선거 개표를 떠올려보세요. 투표 용지를 한 장씩 펼쳐보면서, 후보 이름 옆에 "정(正)" 자를 하나씩 그어갑니다. 이것이 바로 <strong>빈도 집계</strong>입니다. 파이썬에서는 딕셔너리가 "정(正)" 자 역할을 합니다.</p>
+<p><strong>2) 정확한 정의</strong></p>
+<p><strong>빈도 집계</strong>란 데이터에서 각 항목이 <strong>몇 번 등장하는지</strong> 세는 것입니다. 파이썬에서는 빈 딕셔너리를 준비한 뒤, 반복문으로 데이터를 순회하며 해당 키의 값을 1씩 증가시키는 패턴을 사용합니다.</p>
+<p><strong>3) 예시로 확인</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;수학&quot;</span><span class="p">,</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span> <span class="s2">&quot;수학&quot;</span><span class="p">]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># 빈 딕셔너리 = 빈 집계판</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">subjects</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        <span class="n">count</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>   <span class="c1"># 이미 있으면 1 증가</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="n">count</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>              <span class="c1"># 처음 보면 1로 시작</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># {&#39;수학&#39;: 3, &#39;영어&#39;: 2, &#39;과학&#39;: 1}</span>
+</span></code></pre></div>
+<div class="mermaid">flowchart TD
+    A["subjects 리스트에서&lt;br/&gt;하나씩 꺼내기"] --&gt; B{"이 항목이 count에&lt;br/&gt;이미 있나?"}
+    B -- "예" --&gt; C["count[항목] += 1"]
+    B -- "아니오" --&gt; D["count[항목] = 1"]
+    C --&gt; E{"리스트 끝?"}
+    D --&gt; E
+    E -- "아니오" --&gt; A
+    E -- "예" --&gt; F["집계 완료!"]</div>
+<blockquote>
+<p>📌 <strong>알아보기:</strong> <code>if s in count</code>에서 <code>in</code>은 딕셔너리의 <strong>키</strong> 중에 <code>s</code>가 있는지 확인합니다. 리스트에서 <code>in</code>을 쓸 때와 동일한 문법이지만, 딕셔너리에서는 키를 기준으로 검색합니다.</p>
+</blockquote>
+<hr />
+<h3 id="3">개념 3: 함수로 분석 코드 정리하기<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p><strong>1) 비유로 시작</strong></p>
+<p>요리를 할 때 "재료 손질", "볶기", "담기"를 한 번에 섞어서 하면 정신없겠죠? 각 단계를 <strong>레시피 카드</strong>로 분리하면 깔끔합니다. 함수는 바로 이 레시피 카드입니다. "빈도 집계"라는 카드, "가장 인기 있는 항목 찾기"라는 카드를 만들어두면, 필요할 때마다 꺼내 쓸 수 있습니다.</p>
+<p><strong>2) 정확한 정의</strong></p>
+<p>분석 코드를 함수로 묶으면:
+- <strong>재사용성</strong>: 같은 분석을 다른 데이터에도 바로 적용 가능
+- <strong>가독성</strong>: 코드가 짧은 단위로 나뉘어 읽기 쉬움
+- <strong>유지보수</strong>: 문제가 생겼을 때 해당 함수만 수정하면 됨</p>
+<p><strong>3) 예시로 확인</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_items</span><span class="p">(</span><span class="n">data_list</span><span class="p">,</span> <span class="n">key_name</span><span class="p">):</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;data_list에서 key_name 항목의 빈도를 집계한다.&quot;&quot;&quot;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">data_list</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">value</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="n">key_name</span><span class="p">]</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">return</span> <span class="n">count</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c1"># 사용 예시</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">result</span> <span class="o">=</span> <span class="n">count_items</span><span class="p">(</span><span class="n">responses</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</span></code></pre></div>
+<p>함수 하나를 만들어두면 <code>"과목"</code>뿐 아니라 <code>"취미"</code>, <code>"진로"</code> 등 <strong>어떤 항목이든</strong> 같은 방식으로 집계할 수 있습니다.</p>
+<hr />
+<h3 id="4">개념 4: 최댓값 찾기 — 가장 인기 있는 항목 구하기<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p><strong>1) 비유로 시작</strong></p>
+<p>시상식에서 "최다 득표"를 발표하는 순간을 떠올려보세요. 후보별 표 수를 비교하여 <strong>가장 큰 숫자</strong>를 가진 후보를 찾는 것이죠.</p>
+<p><strong>2) 정확한 정의</strong></p>
+<p>딕셔너리의 값(value) 중 최대인 것을 찾고, 그에 해당하는 키(key)를 구하는 패턴입니다. <code>max()</code> 함수를 사용하거나, 반복문으로 직접 비교할 수 있습니다.</p>
+<p><strong>3) 예시로 확인</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;수학&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;영어&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;과학&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># 방법: max() 활용</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">most_popular</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">count</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;가장 인기 있는 과목: </span><span class="si">{</span><span class="n">most_popular</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">count</span><span class="p">[</span><span class="n">most_popular</span><span class="p">]</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># 가장 인기 있는 과목: 수학 (3명)</span>
+</span></code></pre></div>
+<blockquote>
+<p>📌 <strong>알아보기:</strong> <code>max(count, key=count.get)</code>이 낯설 수 있습니다. 쉽게 풀어보면:
+- <code>max(count)</code> → count의 <strong>키</strong> 중 최대를 찾음 (기본: 문자 비교)
+- <code>key=count.get</code> → "비교 기준을 <strong>값(숫자)</strong>으로 하겠다"는 뜻
+- 결과: 값이 가장 큰 키를 반환</p>
+</blockquote>
+<hr />
+<h2 id="_4">🔨 따라하기: 설문조사 분석기 만들기<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>이제 본격적으로 프로젝트를 만들어봅시다! 총 <strong>6단계</strong>로 진행합니다.</p>
+<h3 id="step-1">Step 1: 설문 데이터 준비하기<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h3>
+<p>먼저 가상의 설문 데이터를 만듭니다. 현실에서는 구글 설문지 등으로 모을 수 있지만, 여기서는 직접 코드로 작성합니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># ===== Step 1: 설문 데이터 준비 =====</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">survey_data</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;김민수&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;이서연&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;의사&quot;</span><span class="p">},</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;박지훈&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;최수아&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;디자이너&quot;</span><span class="p">},</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;정예준&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;강하늘&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;가수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;윤서진&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;임도윤&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;한소율&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;디자이너&quot;</span><span class="p">},</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;오태양&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;배하린&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;가수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;신유나&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;국어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;작가&quot;</span><span class="p">},</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;조민재&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;송지원&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;류하은&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;의사&quot;</span><span class="p">},</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;장현우&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;권나윤&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;국어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;작가&quot;</span><span class="p">},</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;남도현&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;황수빈&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;전시우&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="p">]</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;총 응답자 수: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">survey_data</span><span class="p">)</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;첫 번째 응답: </span><span class="si">{</span><span class="n">survey_data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>총 응답자 수: 20명
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>첫 번째 응답: {&#39;이름&#39;: &#39;김민수&#39;, &#39;과목&#39;: &#39;수학&#39;, &#39;취미&#39;: &#39;축구&#39;, &#39;진로&#39;: &#39;프로그래머&#39;}
+</span></code></pre></div></p>
+<blockquote>
+<p>💬 <strong>코드 해설:</strong>
+- 20명의 학생 데이터를 딕셔너리 리스트로 만들었습니다
+- 각 딕셔너리는 <code>"이름"</code>, <code>"과목"</code>, <code>"취미"</code>, <code>"진로"</code> 4개의 키를 가집니다
+- <code>len(survey_data)</code>로 전체 응답자 수를 확인합니다</p>
+</blockquote>
+<hr />
+<h3 id="step-2">Step 2: 특정 항목의 모든 응답 모아보기<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h3>
+<p>분석의 첫 걸음은 원하는 항목의 데이터만 쏙 뽑아보는 것입니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># ===== Step 2: 특정 항목의 응답 모으기 =====</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># &quot;과목&quot; 응답만 모으기</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">all_subjects</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">survey_data</span><span class="p">:</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">all_subjects</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">])</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;모든 과목 응답:&quot;</span><span class="p">)</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">all_subjects</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>모든 과목 응답:
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>[&#39;수학&#39;, &#39;영어&#39;, &#39;과학&#39;, &#39;수학&#39;, &#39;체육&#39;, &#39;영어&#39;, &#39;수학&#39;, &#39;과학&#39;, &#39;영어&#39;, &#39;체육&#39;, &#39;수학&#39;, &#39;국어&#39;, &#39;과학&#39;, &#39;수학&#39;, &#39;영어&#39;, &#39;체육&#39;, &#39;수학&#39;, &#39;국어&#39;, &#39;수학&#39;, &#39;영어&#39;]
+</span></code></pre></div></p>
+<blockquote>
+<p>💬 <strong>코드 해설:</strong>
+- 빈 리스트 <code>all_subjects</code>를 만들고
+- <code>for</code> 반복문으로 학생 데이터를 하나씩 순회하며
+- 각 학생의 <code>"과목"</code> 값을 <code>append()</code>로 추가합니다
+- 결과: 20개의 과목 응답이 하나의 리스트에 모입니다</p>
+</blockquote>
+<hr />
+<h3 id="step-3">Step 3: 빈도 집계 함수 만들기<a class="headerlink" href="#step-3" title="Permanent link">&para;</a></h3>
+<p>Step 2에서 모은 데이터를 세봅시다. 이것을 <strong>함수</strong>로 만들어 재사용 가능하게 합니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># ===== Step 3: 빈도 집계 함수 =====</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_responses</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="sd">    설문 데이터에서 특정 항목(key)의 빈도를 집계한다.</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="sd">    매개변수:</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sd">        data: 딕셔너리 리스트 (설문 데이터)</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="sd">        key: 집계할 항목 이름 (예: &quot;과목&quot;, &quot;취미&quot;)</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="sd">    반환값:</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="sd">        딕셔너리 (항목: 횟수)</span>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>    <span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>        <span class="n">value</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="k">return</span> <span class="n">count</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="c1"># 테스트: 과목별 빈도 집계</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="n">subject_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">)</span>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 과목별 응답 수 ===&quot;</span><span class="p">)</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">subject_count</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">subject</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>=== 과목별 응답 수 ===
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  수학: 7명
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  영어: 5명
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  과학: 4명
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  체육: 3명
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  국어: 2명
+</span></code></pre></div></p>
+<blockquote>
+<p>💬 <strong>코드 해설:</strong>
+- <code>count_responses</code> 함수는 <strong>데이터</strong>와 <strong>항목 이름</strong> 두 가지를 받습니다
+- 내부에서 빈도 집계 패턴(개념 2에서 배운 것)을 사용합니다
+- <code>.items()</code>는 딕셔너리의 (키, 값) 쌍을 하나씩 꺼내주는 메서드입니다
+- 이 함수 하나로 과목, 취미, 진로 <strong>모두</strong> 집계할 수 있습니다!</p>
+</blockquote>
+<p>이제 같은 함수를 다른 항목에도 적용해봅시다:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># 취미별 빈도 집계</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">hobby_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== 취미별 응답 수 ===&quot;</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">for</span> <span class="n">hobby</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">hobby_count</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">hobby</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># 진로별 빈도 집계</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">career_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== 진로별 응답 수 ===&quot;</span><span class="p">)</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="k">for</span> <span class="n">career</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">career_count</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">career</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>=== 취미별 응답 수 ===
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  축구: 6명
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  독서: 4명
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  게임: 4명
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  그림: 3명
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>  음악: 3명
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>=== 진로별 응답 수 ===
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>  프로그래머: 5명
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>  의사: 2명
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>  과학자: 3명
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  디자이너: 2명
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>  운동선수: 4명
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>  가수: 2명
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>  작가: 2명
+</span></code></pre></div></p>
+<blockquote>
+<p>🧩 <strong>생각해보기:</strong> 함수를 한 번 만들어두니, 세 가지 항목을 모두 분석하는 데 코드 단 2줄이면 충분합니다. 만약 함수 없이 매번 집계 코드를 새로 쓴다면 얼마나 길어졌을지 상상해보세요!</p>
+</blockquote>
+<hr />
+<h3 id="step-4">Step 4: 가장 인기 있는 항목 찾기<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h3>
+<p>집계가 끝났으니, 이제 <strong>"1등"</strong> 을 찾아봅시다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># ===== Step 4: 최다 응답 항목 찾기 함수 =====</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_most_popular</span><span class="p">(</span><span class="n">count_dict</span><span class="p">):</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="sd">    빈도 딕셔너리에서 가장 많이 선택된 항목을 찾는다.</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="sd">    매개변수:</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="sd">        count_dict: 빈도 딕셔너리 (예: {&quot;수학&quot;: 7, &quot;영어&quot;: 5})</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="sd">    반환값:</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="sd">        튜플 (항목이름, 횟수)</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="n">top_item</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="n">top_count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">count_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>        <span class="k">if</span> <span class="n">num</span> <span class="o">&gt;</span> <span class="n">top_count</span><span class="p">:</span>
+</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>            <span class="n">top_count</span> <span class="o">=</span> <span class="n">num</span>
+</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>            <span class="n">top_item</span> <span class="o">=</span> <span class="n">item</span>
+</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>
+</span><span id="__span-12-21"><a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>    <span class="k">return</span> <span class="n">top_item</span><span class="p">,</span> <span class="n">top_count</span>
+</span><span id="__span-12-22"><a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>
+</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>
+</span><span id="__span-12-24"><a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a><span class="c1"># 각 항목의 1등 찾기</span>
+</span><span id="__span-12-25"><a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a><span class="n">best_subject</span><span class="p">,</span> <span class="n">best_subject_count</span> <span class="o">=</span> <span class="n">find_most_popular</span><span class="p">(</span><span class="n">subject_count</span><span class="p">)</span>
+</span><span id="__span-12-26"><a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a><span class="n">best_hobby</span><span class="p">,</span> <span class="n">best_hobby_count</span> <span class="o">=</span> <span class="n">find_most_popular</span><span class="p">(</span><span class="n">hobby_count</span><span class="p">)</span>
+</span><span id="__span-12-27"><a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a><span class="n">best_career</span><span class="p">,</span> <span class="n">best_career_count</span> <span class="o">=</span> <span class="n">find_most_popular</span><span class="p">(</span><span class="n">career_count</span><span class="p">)</span>
+</span><span id="__span-12-28"><a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>
+</span><span id="__span-12-29"><a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🏆 우리 반 설문 결과 발표!&quot;</span><span class="p">)</span>
+</span><span id="__span-12-30"><a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  가장 좋아하는 과목: </span><span class="si">{</span><span class="n">best_subject</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_subject_count</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span><span id="__span-12-31"><a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  가장 인기 있는 취미: </span><span class="si">{</span><span class="n">best_hobby</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_hobby_count</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span><span id="__span-12-32"><a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  가장 많이 희망하는 진로: </span><span class="si">{</span><span class="n">best_career</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">best_career_count</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>🏆 우리 반 설문 결과 발표!
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  가장 좋아하는 과목: 수학 (7명)
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  가장 인기 있는 취미: 축구 (6명)
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  가장 많이 희망하는 진로: 프로그래머 (5명)
+</span></code></pre></div></p>
+<blockquote>
+<p>💬 <strong>코드 해설:</strong>
+- <code>find_most_popular</code> 함수는 빈도 딕셔너리를 받아 최다 항목을 찾습니다
+- <code>top_item</code>과 <code>top_count</code>를 초기값으로 설정한 뒤, 반복하며 더 큰 값을 발견하면 갱신합니다
+- <code>return top_item, top_count</code>처럼 <strong>두 값을 동시에 반환</strong>합니다 (튜플 반환)
+- 받을 때도 <code>best_subject, best_subject_count = ...</code>로 두 변수에 나누어 받습니다</p>
+</blockquote>
+<hr />
+<h3 id="step-5">Step 5: 조건부 검색 — 특정 조건의 학생 찾기<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h3>
+<p>"축구를 취미로 가진 학생은 누구누구인가요?"처럼 <strong>조건</strong>에 맞는 학생을 찾아봅시다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># ===== Step 5: 조건부 검색 함수 =====</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_students</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="sd">    특정 조건에 맞는 학생들의 이름을 찾는다.</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="sd">    매개변수:</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="sd">        data: 설문 데이터</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="sd">        key: 검색할 항목 (예: &quot;취미&quot;)</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="sd">        value: 찾을 값 (예: &quot;축구&quot;)</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="sd">    반환값:</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="sd">        이름 리스트</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>        <span class="k">if</span> <span class="n">student</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span><span class="p">:</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>    <span class="k">return</span> <span class="n">result</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="c1"># 축구를 취미로 가진 학생</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="n">soccer_fans</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">)</span>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;⚽ 축구를 좋아하는 학생 (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">soccer_fans</span><span class="p">)</span><span class="si">}</span><span class="s2">명):&quot;</span><span class="p">)</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">soccer_fans</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="c1"># 프로그래머가 꿈인 학생</span>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="n">future_programmers</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">,</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">)</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">💻 프로그래머가 꿈인 학생 (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">future_programmers</span><span class="p">)</span><span class="si">}</span><span class="s2">명):&quot;</span><span class="p">)</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">future_programmers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a><span class="c1"># 수학을 좋아하는 학생</span>
+</span><span id="__span-14-33"><a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a><span class="n">math_lovers</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">,</span> <span class="s2">&quot;수학&quot;</span><span class="p">)</span>
+</span><span id="__span-14-34"><a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📐 수학을 좋아하는 학생 (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">math_lovers</span><span class="p">)</span><span class="si">}</span><span class="s2">명):&quot;</span><span class="p">)</span>
+</span><span id="__span-14-35"><a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">math_lovers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>⚽ 축구를 좋아하는 학생 (6명):
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>  김민수, 정예준, 오태양, 송지원, 장현우, 전시우
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>💻 프로그래머가 꿈인 학생 (5명):
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>  김민수, 윤서진, 조민재, 남도현, 전시우
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>📐 수학을 좋아하는 학생 (7명):
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>  김민수, 최수아, 윤서진, 배하린, 송지원, 남도현, 전시우 ← 우리 반에서 가장 인기!
+</span></code></pre></div></p>
+<blockquote>
+<p>📌 <strong>알아보기:</strong> <code>', '.join(리스트)</code>는 리스트의 모든 요소를 <strong>쉼표와 공백으로 연결</strong>하여 하나의 문자열로 만드는 메서드입니다.
+- <code>['사과', '바나나', '포도']</code> → <code>"사과, 바나나, 포도"</code></p>
+</blockquote>
+<hr />
+<h3 id="step-6">Step 6: 결과 보고서 출력 함수 만들기<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h3>
+<p>마지막으로, 지금까지 만든 함수들을 조합하여 <strong>보고서 한 방에 출력</strong>하는 함수를 만듭니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># ===== Step 6: 종합 보고서 출력 함수 =====</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_report</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;설문 데이터를 분석하여 종합 보고서를 출력한다.&quot;&quot;&quot;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 우리 반 설문조사 분석 보고서&quot;</span><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;총 응답자: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">명</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="c1"># 분석할 항목 목록</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    <span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">]</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>    <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--- [</span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">] 분석 ---&quot;</span><span class="p">)</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>        <span class="c1"># 빈도 집계</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>        <span class="n">count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>        <span class="c1"># 정렬하여 출력 (많은 순)</span>
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>        <span class="n">sorted_items</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">count</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>        <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sorted_items</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>            <span class="n">bar</span> <span class="o">=</span> <span class="s2">&quot;■&quot;</span> <span class="o">*</span> <span class="n">num</span>  <span class="c1"># 간단한 막대 표시</span>
+</span><span id="__span-16-24"><a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">rank</span><span class="si">}</span><span class="s2">위 </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명 </span><span class="si">{</span><span class="n">bar</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-16-25"><a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>
+</span><span id="__span-16-26"><a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>        <span class="c1"># 1등 찾기</span>
+</span><span id="__span-16-27"><a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a>        <span class="n">top_item</span><span class="p">,</span> <span class="n">top_count</span> <span class="o">=</span> <span class="n">find_most_popular</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-16-28"><a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  → 🏆 1위: </span><span class="si">{</span><span class="n">top_item</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">top_count</span><span class="si">}</span><span class="s2">명)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-16-29"><a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a>
+</span><span id="__span-16-30"><a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-16-31"><a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;보고서 출력 완료!&quot;</span><span class="p">)</span>
+</span><span id="__span-16-32"><a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a>
+</span><span id="__span-16-33"><a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a>
+</span><span id="__span-16-34"><a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a><span class="c1"># 보고서 실행!</span>
+</span><span id="__span-16-35"><a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="n">print_report</span><span class="p">(</span><span class="n">survey_data</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>==================================================
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>📊 우리 반 설문조사 분석 보고서
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>==================================================
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>총 응답자: 20명
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>--- [과목] 분석 ---
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>  1위 수학: 7명 ■■■■■■■
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>  2위 영어: 5명 ■■■■■
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>  3위 과학: 4명 ■■■■
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>  4위 체육: 3명 ■■■
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>  5위 국어: 2명 ■■
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>  → 🏆 1위: 수학 (7명)
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>--- [취미] 분석 ---
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>  1위 축구: 6명 ■■■■■■
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>  2위 독서: 4명 ■■■■
+</span><span id="__span-17-17"><a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>  3위 게임: 4명 ■■■■
+</span><span id="__span-17-18"><a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>  4위 그림: 3명 ■■■
+</span><span id="__span-17-19"><a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>  5위 음악: 3명 ■■■
+</span><span id="__span-17-20"><a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a>  → 🏆 1위: 축구 (6명)
+</span><span id="__span-17-21"><a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a>
+</span><span id="__span-17-22"><a id="__codelineno-17-22" name="__codelineno-17-22" href="#__codelineno-17-22"></a>--- [진로] 분석 ---
+</span><span id="__span-17-23"><a id="__codelineno-17-23" name="__codelineno-17-23" href="#__codelineno-17-23"></a>  1위 프로그래머: 5명 ■■■■■
+</span><span id="__span-17-24"><a id="__codelineno-17-24" name="__codelineno-17-24" href="#__codelineno-17-24"></a>  2위 운동선수: 4명 ■■■■
+</span><span id="__span-17-25"><a id="__codelineno-17-25" name="__codelineno-17-25" href="#__codelineno-17-25"></a>  3위 과학자: 3명 ■■■
+</span><span id="__span-17-26"><a id="__codelineno-17-26" name="__codelineno-17-26" href="#__codelineno-17-26"></a>  4위 의사: 2명 ■■
+</span><span id="__span-17-27"><a id="__codelineno-17-27" name="__codelineno-17-27" href="#__codelineno-17-27"></a>  5위 디자이너: 2명 ■■
+</span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>  6위 가수: 2명 ■■
+</span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>  7위 작가: 2명 ■■
+</span><span id="__span-17-30"><a id="__codelineno-17-30" name="__codelineno-17-30" href="#__codelineno-17-30"></a>  → 🏆 1위: 프로그래머 (5명)
+</span><span id="__span-17-31"><a id="__codelineno-17-31" name="__codelineno-17-31" href="#__codelineno-17-31"></a>
+</span><span id="__span-17-32"><a id="__codelineno-17-32" name="__codelineno-17-32" href="#__codelineno-17-32"></a>==================================================
+</span><span id="__span-17-33"><a id="__codelineno-17-33" name="__codelineno-17-33" href="#__codelineno-17-33"></a>보고서 출력 완료!
+</span></code></pre></div></p>
+<blockquote>
+<p>💬 <strong>코드 해설 — 새로운 문법 설명:</strong></p>
+<p><strong><code>sorted(count.items(), key=lambda x: x[1], reverse=True)</code></strong>
+- <code>count.items()</code> → <code>("수학", 7), ("영어", 5), ...</code> 쌍을 꺼냄
+- <code>key=lambda x: x[1]</code> → 정렬 기준을 <strong>두 번째 요소(숫자)</strong>로 지정
+- <code>reverse=True</code> → <strong>내림차순</strong>(큰 것부터)</p>
+<p><strong><code>enumerate(sorted_items, 1)</code></strong>
+- 반복하면서 <strong>순번(1부터)</strong>을 함께 제공합니다
+- <code>rank</code>에 순번이, <code>(item, num)</code>에 데이터가 들어갑니다</p>
+<p><strong><code>"■" * num</code></strong>
+- 문자열에 숫자를 곱하면 그 횟수만큼 반복됩니다
+- <code>"■" * 3</code> → <code>"■■■"</code> (간단한 막대 그래프 효과!)</p>
+<p>🧩 <strong>생각해보기:</strong> <code>lambda</code>가 처음 보이는 문법이어서 어렵게 느낄 수 있습니다. 지금은 "정렬 기준을 알려주는 도우미"라고만 이해해도 충분합니다. 나중에 더 자세히 배웁니다!</p>
+</blockquote>
+<hr />
+<h2 id="_5">📝 전체 코드<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>아래는 지금까지 작성한 코드를 하나의 파일로 정리한 것입니다. 복사하여 바로 실행할 수 있습니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># ======================================================</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># 🎓 우리 반 설문조사 분석기 v1.0</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c1"># ======================================================</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="c1"># ----- 1. 설문 데이터 -----</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="n">survey_data</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;김민수&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;이서연&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;의사&quot;</span><span class="p">},</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;박지훈&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;최수아&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;디자이너&quot;</span><span class="p">},</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;정예준&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;강하늘&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;가수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;윤서진&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;임도윤&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;한소율&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;디자이너&quot;</span><span class="p">},</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;오태양&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;배하린&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;가수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;신유나&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;국어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;작가&quot;</span><span class="p">},</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;조민재&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;송지원&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;류하은&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;음악&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;의사&quot;</span><span class="p">},</span>
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;장현우&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;체육&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;운동선수&quot;</span><span class="p">},</span>
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;권나윤&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;국어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;작가&quot;</span><span class="p">},</span>
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;남도현&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;수학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;황수빈&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;과학&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;그림&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;과학자&quot;</span><span class="p">},</span>
+</span><span id="__span-18-26"><a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>    <span class="p">{</span><span class="s2">&quot;이름&quot;</span><span class="p">:</span> <span class="s2">&quot;전시우&quot;</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">:</span> <span class="s2">&quot;영어&quot;</span><span class="p">,</span>  <span class="s2">&quot;취미&quot;</span><span class="p">:</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span>   <span class="s2">&quot;진로&quot;</span><span class="p">:</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">},</span>
+</span><span id="__span-18-27"><a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="p">]</span>
+</span><span id="__span-18-28"><a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a>
+</span><span id="__span-18-29"><a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>
+</span><span id="__span-18-30"><a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="c1"># ----- 2. 분석 함수들 -----</span>
+</span><span id="__span-18-31"><a id="__codelineno-18-31" name="__codelineno-18-31" href="#__codelineno-18-31"></a>
+</span><span id="__span-18-32"><a id="__codelineno-18-32" name="__codelineno-18-32" href="#__codelineno-18-32"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_responses</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span id="__span-18-33"><a id="__codelineno-18-33" name="__codelineno-18-33" href="#__codelineno-18-33"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;설문 데이터에서 특정 항목의 빈도를 집계한다.&quot;&quot;&quot;</span>
+</span><span id="__span-18-34"><a id="__codelineno-18-34" name="__codelineno-18-34" href="#__codelineno-18-34"></a>    <span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-18-35"><a id="__codelineno-18-35" name="__codelineno-18-35" href="#__codelineno-18-35"></a>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+</span><span id="__span-18-36"><a id="__codelineno-18-36" name="__codelineno-18-36" href="#__codelineno-18-36"></a>        <span class="n">value</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-18-37"><a id="__codelineno-18-37" name="__codelineno-18-37" href="#__codelineno-18-37"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-18-38"><a id="__codelineno-18-38" name="__codelineno-18-38" href="#__codelineno-18-38"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-18-39"><a id="__codelineno-18-39" name="__codelineno-18-39" href="#__codelineno-18-39"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-18-40"><a id="__codelineno-18-40" name="__codelineno-18-40" href="#__codelineno-18-40"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-18-41"><a id="__codelineno-18-41" name="__codelineno-18-41" href="#__codelineno-18-41"></a>    <span class="k">return</span> <span class="n">count</span>
+</span><span id="__span-18-42"><a id="__codelineno-18-42" name="__codelineno-18-42" href="#__codelineno-18-42"></a>
+</span><span id="__span-18-43"><a id="__codelineno-18-43" name="__codelineno-18-43" href="#__codelineno-18-43"></a>
+</span><span id="__span-18-44"><a id="__codelineno-18-44" name="__codelineno-18-44" href="#__codelineno-18-44"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_most_popular</span><span class="p">(</span><span class="n">count_dict</span><span class="p">):</span>
+</span><span id="__span-18-45"><a id="__codelineno-18-45" name="__codelineno-18-45" href="#__codelineno-18-45"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;빈도 딕셔너리에서 가장 많이 선택된 항목을 찾는다.&quot;&quot;&quot;</span>
+</span><span id="__span-18-46"><a id="__codelineno-18-46" name="__codelineno-18-46" href="#__codelineno-18-46"></a>    <span class="n">top_item</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+</span><span id="__span-18-47"><a id="__codelineno-18-47" name="__codelineno-18-47" href="#__codelineno-18-47"></a>    <span class="n">top_count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-18-48"><a id="__codelineno-18-48" name="__codelineno-18-48" href="#__codelineno-18-48"></a>    <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">count_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-18-49"><a id="__codelineno-18-49" name="__codelineno-18-49" href="#__codelineno-18-49"></a>        <span class="k">if</span> <span class="n">num</span> <span class="o">&gt;</span> <span class="n">top_count</span><span class="p">:</span>
+</span><span id="__span-18-50"><a id="__codelineno-18-50" name="__codelineno-18-50" href="#__codelineno-18-50"></a>            <span class="n">top_count</span> <span class="o">=</span> <span class="n">num</span>
+</span><span id="__span-18-51"><a id="__codelineno-18-51" name="__codelineno-18-51" href="#__codelineno-18-51"></a>            <span class="n">top_item</span> <span class="o">=</span> <span class="n">item</span>
+</span><span id="__span-18-52"><a id="__codelineno-18-52" name="__codelineno-18-52" href="#__codelineno-18-52"></a>    <span class="k">return</span> <span class="n">top_item</span><span class="p">,</span> <span class="n">top_count</span>
+</span><span id="__span-18-53"><a id="__codelineno-18-53" name="__codelineno-18-53" href="#__codelineno-18-53"></a>
+</span><span id="__span-18-54"><a id="__codelineno-18-54" name="__codelineno-18-54" href="#__codelineno-18-54"></a>
+</span><span id="__span-18-55"><a id="__codelineno-18-55" name="__codelineno-18-55" href="#__codelineno-18-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_students</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+</span><span id="__span-18-56"><a id="__codelineno-18-56" name="__codelineno-18-56" href="#__codelineno-18-56"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;특정 조건에 맞는 학생들의 이름을 찾는다.&quot;&quot;&quot;</span>
+</span><span id="__span-18-57"><a id="__codelineno-18-57" name="__codelineno-18-57" href="#__codelineno-18-57"></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-18-58"><a id="__codelineno-18-58" name="__codelineno-18-58" href="#__codelineno-18-58"></a>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+</span><span id="__span-18-59"><a id="__codelineno-18-59" name="__codelineno-18-59" href="#__codelineno-18-59"></a>        <span class="k">if</span> <span class="n">student</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">==</span> <span class="n">value</span><span class="p">:</span>
+</span><span id="__span-18-60"><a id="__codelineno-18-60" name="__codelineno-18-60" href="#__codelineno-18-60"></a>            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span>
+</span><span id="__span-18-61"><a id="__codelineno-18-61" name="__codelineno-18-61" href="#__codelineno-18-61"></a>    <span class="k">return</span> <span class="n">result</span>
+</span><span id="__span-18-62"><a id="__codelineno-18-62" name="__codelineno-18-62" href="#__codelineno-18-62"></a>
+</span><span id="__span-18-63"><a id="__codelineno-18-63" name="__codelineno-18-63" href="#__codelineno-18-63"></a>
+</span><span id="__span-18-64"><a id="__codelineno-18-64" name="__codelineno-18-64" href="#__codelineno-18-64"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_report</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+</span><span id="__span-18-65"><a id="__codelineno-18-65" name="__codelineno-18-65" href="#__codelineno-18-65"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;설문 데이터를 분석하여 종합 보고서를 출력한다.&quot;&quot;&quot;</span>
+</span><span id="__span-18-66"><a id="__codelineno-18-66" name="__codelineno-18-66" href="#__codelineno-18-66"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-18-67"><a id="__codelineno-18-67" name="__codelineno-18-67" href="#__codelineno-18-67"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 우리 반 설문조사 분석 보고서&quot;</span><span class="p">)</span>
+</span><span id="__span-18-68"><a id="__codelineno-18-68" name="__codelineno-18-68" href="#__codelineno-18-68"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-18-69"><a id="__codelineno-18-69" name="__codelineno-18-69" href="#__codelineno-18-69"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;총 응답자: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2">명</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-70"><a id="__codelineno-18-70" name="__codelineno-18-70" href="#__codelineno-18-70"></a>
+</span><span id="__span-18-71"><a id="__codelineno-18-71" name="__codelineno-18-71" href="#__codelineno-18-71"></a>    <span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">]</span>
+</span><span id="__span-18-72"><a id="__codelineno-18-72" name="__codelineno-18-72" href="#__codelineno-18-72"></a>
+</span><span id="__span-18-73"><a id="__codelineno-18-73" name="__codelineno-18-73" href="#__codelineno-18-73"></a>    <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">:</span>
+</span><span id="__span-18-74"><a id="__codelineno-18-74" name="__codelineno-18-74" href="#__codelineno-18-74"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--- [</span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">] 분석 ---&quot;</span><span class="p">)</span>
+</span><span id="__span-18-75"><a id="__codelineno-18-75" name="__codelineno-18-75" href="#__codelineno-18-75"></a>        <span class="n">count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span>
+</span><span id="__span-18-76"><a id="__codelineno-18-76" name="__codelineno-18-76" href="#__codelineno-18-76"></a>        <span class="n">sorted_items</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">count</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-18-77"><a id="__codelineno-18-77" name="__codelineno-18-77" href="#__codelineno-18-77"></a>
+</span><span id="__span-18-78"><a id="__codelineno-18-78" name="__codelineno-18-78" href="#__codelineno-18-78"></a>        <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sorted_items</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="__span-18-79"><a id="__codelineno-18-79" name="__codelineno-18-79" href="#__codelineno-18-79"></a>            <span class="n">bar</span> <span class="o">=</span> <span class="s2">&quot;■&quot;</span> <span class="o">*</span> <span class="n">num</span>
+</span><span id="__span-18-80"><a id="__codelineno-18-80" name="__codelineno-18-80" href="#__codelineno-18-80"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">rank</span><span class="si">}</span><span class="s2">위 </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명 </span><span class="si">{</span><span class="n">bar</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-81"><a id="__codelineno-18-81" name="__codelineno-18-81" href="#__codelineno-18-81"></a>
+</span><span id="__span-18-82"><a id="__codelineno-18-82" name="__codelineno-18-82" href="#__codelineno-18-82"></a>        <span class="n">top_item</span><span class="p">,</span> <span class="n">top_count</span> <span class="o">=</span> <span class="n">find_most_popular</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-18-83"><a id="__codelineno-18-83" name="__codelineno-18-83" href="#__codelineno-18-83"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  → 🏆 1위: </span><span class="si">{</span><span class="n">top_item</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">top_count</span><span class="si">}</span><span class="s2">명)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-84"><a id="__codelineno-18-84" name="__codelineno-18-84" href="#__codelineno-18-84"></a>
+</span><span id="__span-18-85"><a id="__codelineno-18-85" name="__codelineno-18-85" href="#__codelineno-18-85"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-18-86"><a id="__codelineno-18-86" name="__codelineno-18-86" href="#__codelineno-18-86"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;보고서 출력 완료!&quot;</span><span class="p">)</span>
+</span><span id="__span-18-87"><a id="__codelineno-18-87" name="__codelineno-18-87" href="#__codelineno-18-87"></a>
+</span><span id="__span-18-88"><a id="__codelineno-18-88" name="__codelineno-18-88" href="#__codelineno-18-88"></a>
+</span><span id="__span-18-89"><a id="__codelineno-18-89" name="__codelineno-18-89" href="#__codelineno-18-89"></a><span class="c1"># ----- 3. 실행 -----</span>
+</span><span id="__span-18-90"><a id="__codelineno-18-90" name="__codelineno-18-90" href="#__codelineno-18-90"></a>
+</span><span id="__span-18-91"><a id="__codelineno-18-91" name="__codelineno-18-91" href="#__codelineno-18-91"></a><span class="n">print_report</span><span class="p">(</span><span class="n">survey_data</span><span class="p">)</span>
+</span><span id="__span-18-92"><a id="__codelineno-18-92" name="__codelineno-18-92" href="#__codelineno-18-92"></a>
+</span><span id="__span-18-93"><a id="__codelineno-18-93" name="__codelineno-18-93" href="#__codelineno-18-93"></a><span class="c1"># 추가 검색 예시</span>
+</span><span id="__span-18-94"><a id="__codelineno-18-94" name="__codelineno-18-94" href="#__codelineno-18-94"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📌 추가 분석:&quot;</span><span class="p">)</span>
+</span><span id="__span-18-95"><a id="__codelineno-18-95" name="__codelineno-18-95" href="#__codelineno-18-95"></a><span class="n">soccer_fans</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">)</span>
+</span><span id="__span-18-96"><a id="__codelineno-18-96" name="__codelineno-18-96" href="#__codelineno-18-96"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;축구 좋아하는 학생: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">soccer_fans</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-18-97"><a id="__codelineno-18-97" name="__codelineno-18-97" href="#__codelineno-18-97"></a>
+</span><span id="__span-18-98"><a id="__codelineno-18-98" name="__codelineno-18-98" href="#__codelineno-18-98"></a><span class="n">future_programmers</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">,</span> <span class="s2">&quot;프로그래머&quot;</span><span class="p">)</span>
+</span><span id="__span-18-99"><a id="__codelineno-18-99" name="__codelineno-18-99" href="#__codelineno-18-99"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;프로그래머 희망 학생: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">future_programmers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="_6">🗺️ 프로그램 전체 구조<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>아래 다이어그램으로 우리가 만든 프로그램의 전체 흐름을 확인해보세요.</p>
+<div class="mermaid">flowchart TD
+    A["📋 survey_data&lt;br/&gt;(딕셔너리 리스트)"] --&gt; B["print_report 함수 호출"]
+
+    B --&gt; C["count_responses 함수&lt;br/&gt;항목별 빈도 집계"]
+    C --&gt; D["find_most_popular 함수&lt;br/&gt;1위 항목 찾기"]
+    D --&gt; E["정렬 + 막대 표시로&lt;br/&gt;보고서 출력"]
+
+    A --&gt; F["find_students 함수&lt;br/&gt;조건 검색"]
+    F --&gt; G["특정 조건에 맞는&lt;br/&gt;학생 이름 목록"]
+
+    style A fill:#e1f5fe
+    style B fill:#fff3e0
+    style C fill:#f3e5f5
+    style D fill:#f3e5f5
+    style E fill:#e8f5e9
+    style F fill:#f3e5f5
+    style G fill:#e8f5e9</div>
+<div class="mermaid">graph LR
+    subgraph "이 프로젝트에서 사용한 개념"
+        V["변수"] --&gt; L["리스트"]
+        L --&gt; D["딕셔너리"]
+        D --&gt; DL["딕셔너리 리스트"]
+        IF["조건문 if"] --&gt; FREQ["빈도 집계"]
+        FOR["반복문 for"] --&gt; FREQ
+        FREQ --&gt; FN["함수로 정리"]
+    end</div>
+<hr />
+<h2 id="_7">⚠️ 자주 하는 실수<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="1_1">실수 1: 딕셔너리 키 이름 오타<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># ❌ 잘못된 코드</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">survey_data</span><span class="p">:</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">])</span>   <span class="c1"># ✅ 올바름</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">&quot;과몬&quot;</span><span class="p">])</span>   <span class="c1"># ❌ KeyError 발생!</span>
+</span></code></pre></div>
+<p><strong>왜 틀렸나요?</strong> 딕셔너리의 키는 <strong>정확히 일치</strong>해야 합니다. <code>"과몬"</code>이라는 키는 없으므로 <code>KeyError</code>가 발생합니다.</p>
+<p><strong>해결법:</strong> 데이터를 만들 때 키 이름을 통일하고, 접근할 때 <strong>복사-붙여넣기</strong>를 활용하세요.</p>
+<hr />
+<h3 id="2_1">실수 2: 빈도 집계에서 초기값 설정 빠뜨리기<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># ❌ 잘못된 코드</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">survey_data</span><span class="p">:</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">value</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">]</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># 처음 등장하는 키면 KeyError!</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># ✅ 올바른 코드</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">survey_data</span><span class="p">:</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="n">value</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">]</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>           <span class="c1"># 먼저 존재하는지 확인!</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>        <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a>        <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>         <span class="c1"># 처음이면 1로 시작</span>
+</span></code></pre></div>
+<p><strong>왜 틀렸나요?</strong> 딕셔너리에 아직 없는 키에 바로 <code>+1</code>을 하면, 더할 기존 값이 없어서 에러가 납니다.</p>
+<p><strong>해결법:</strong> <code>if value in count</code>로 <strong>먼저 확인</strong>한 뒤 분기 처리하세요.</p>
+<hr />
+<h3 id="3-return">실수 3: 함수에서 return 빠뜨리기<a class="headerlink" href="#3-return" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># ❌ 잘못된 코드</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">count_responses</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    <span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>        <span class="n">value</span> <span class="o">=</span> <span class="n">student</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>        <span class="k">if</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>            <span class="n">count</span><span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="c1"># return을 안 썼다!</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="n">result</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">)</span>
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>  <span class="c1"># None이 출력됨!</span>
+</span></code></pre></div>
+<p><strong>왜 틀렸나요?</strong> <code>return</code>이 없으면 함수는 기본적으로 <code>None</code>을 반환합니다. 열심히 집계해놓고 결과를 돌려주지 않은 셈입니다.</p>
+<p><strong>해결법:</strong> 함수 맨 마지막에 <code>return count</code>를 반드시 작성하세요.</p>
+<hr />
+<h3 id="4_1">실수 4: 리스트 인덱스와 딕셔너리 키 혼동<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># ❌ 잘못된 코드</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">survey_data</span><span class="p">[</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span>    <span class="c1"># 리스트에 문자열 키를 사용 → TypeError!</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># ✅ 올바른 코드</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">survey_data</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span> <span class="c1"># 리스트[인덱스] → 딕셔너리[&quot;키&quot;]</span>
+</span></code></pre></div>
+<p><strong>기억하세요:</strong>
+- <strong>리스트</strong> → 숫자 인덱스: <code>my_list[0]</code>, <code>my_list[3]</code>
+- <strong>딕셔너리</strong> → 문자열 키: <code>my_dict["이름"]</code>, <code>my_dict["과목"]</code>
+- <strong>딕셔너리 리스트</strong> → 숫자 + 문자열: <code>data[0]["이름"]</code></p>
+<hr />
+<h2 id="_8">✅ 스스로 점검하기<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>아래 문제를 직접 풀어보며 이번 장의 내용을 점검하세요.</p>
+<h3 id="_9">기본 문제<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><strong>문제 1.</strong> 아래 빈칸을 채워 <code>survey_data</code>에서 세 번째 학생의 이름을 출력하세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">survey_data</span><span class="p">[</span><span class="n">____</span><span class="p">][</span><span class="n">____</span><span class="p">])</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="c1"># 출력: 박지훈</span>
+</span></code></pre></div>
+<details>
+<summary>💡 정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">survey_data</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="s2">&quot;이름&quot;</span><span class="p">])</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="c1"># 인덱스는 0부터 시작하므로, 세 번째 = 인덱스 2</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<p><strong>문제 2.</strong> 아래 코드의 빈칸을 채워 빈도 집계 코드를 완성하세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">hobbies</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;축구&quot;</span><span class="p">,</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">]</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hobbies</span><span class="p">:</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="k">if</span> <span class="n">h</span> <span class="n">____</span> <span class="n">count</span><span class="p">:</span>
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>        <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>    <span class="n">____</span><span class="p">:</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>        <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">=</span> <span class="n">____</span>
+</span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>
+</span><span id="__span-26-10"><a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span></code></pre></div>
+<details>
+<summary>💡 정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">hobbies</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;축구&quot;</span><span class="p">,</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;독서&quot;</span><span class="p">,</span> <span class="s2">&quot;축구&quot;</span><span class="p">]</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">count</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hobbies</span><span class="p">:</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>    <span class="k">if</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">count</span><span class="p">:</span>       <span class="c1"># in</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>        <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    <span class="k">else</span><span class="p">:</span>                <span class="c1"># else</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>        <span class="n">count</span><span class="p">[</span><span class="n">h</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>     <span class="c1"># 1</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="c1"># {&#39;축구&#39;: 3, &#39;독서&#39;: 2, &#39;게임&#39;: 1}</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h3 id="_10">응용 문제<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><strong>문제 3.</strong> <code>count_responses</code> 함수를 사용하여 <strong>"진로"</strong> 항목을 집계하고, <strong>"의사"</strong>를 희망하는 학생이 몇 명인지 출력하는 코드를 작성하세요.</p>
+<details>
+<summary>💡 정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">career_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;진로&quot;</span><span class="p">)</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;의사 희망 학생: </span><span class="si">{</span><span class="n">career_count</span><span class="p">[</span><span class="s1">&#39;의사&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="c1"># 의사 희망 학생: 2명</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<p><strong>문제 4.</strong> 아래 <code>find_students</code> 함수를 활용하여, <strong>과학을 좋아하는 학생의 이름</strong>을 모두 출력하세요.</p>
+<details>
+<summary>💡 정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">science_lovers</span> <span class="o">=</span> <span class="n">find_students</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">,</span> <span class="s2">&quot;과학&quot;</span><span class="p">)</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;과학을 좋아하는 학생: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">science_lovers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c1"># 과학을 좋아하는 학생: 박지훈, 임도윤, 조민재, 황수빈</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h3 id="_11">심화 문제<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><strong>문제 5.</strong> <code>find_most_popular</code> 함수를 수정하여, 1위뿐만 아니라 <strong>꼴찌(가장 적게 선택된 항목)</strong>도 함께 반환하도록 만들어보세요.</p>
+<details>
+<summary>💡 정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_top_and_bottom</span><span class="p">(</span><span class="n">count_dict</span><span class="p">):</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;가장 많이 선택된 항목과 가장 적게 선택된 항목을 찾는다.&quot;&quot;&quot;</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="n">top_item</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    <span class="n">top_count</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    <span class="n">bottom_item</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>    <span class="n">bottom_count</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>  <span class="c1"># 무한대(어떤 수보다 큰 초기값)</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>    <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">count_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>        <span class="k">if</span> <span class="n">num</span> <span class="o">&gt;</span> <span class="n">top_count</span><span class="p">:</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>            <span class="n">top_count</span> <span class="o">=</span> <span class="n">num</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>            <span class="n">top_item</span> <span class="o">=</span> <span class="n">item</span>
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a>        <span class="k">if</span> <span class="n">num</span> <span class="o">&lt;</span> <span class="n">bottom_count</span><span class="p">:</span>
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a>            <span class="n">bottom_count</span> <span class="o">=</span> <span class="n">num</span>
+</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>            <span class="n">bottom_item</span> <span class="o">=</span> <span class="n">item</span>
+</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>
+</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a>    <span class="k">return</span> <span class="n">top_item</span><span class="p">,</span> <span class="n">top_count</span><span class="p">,</span> <span class="n">bottom_item</span><span class="p">,</span> <span class="n">bottom_count</span>
+</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a>
+</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a><span class="c1"># 테스트</span>
+</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="n">subject_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;과목&quot;</span><span class="p">)</span>
+</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a><span class="n">top</span><span class="p">,</span> <span class="n">top_n</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">bottom_n</span> <span class="o">=</span> <span class="n">find_top_and_bottom</span><span class="p">(</span><span class="n">subject_count</span><span class="p">)</span>
+</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;1위: </span><span class="si">{</span><span class="n">top</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">top_n</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;꼴찌: </span><span class="si">{</span><span class="n">bottom</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">bottom_n</span><span class="si">}</span><span class="s2">명)&quot;</span><span class="p">)</span>
+</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="c1"># 1위: 수학 (7명)</span>
+</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a><span class="c1"># 꼴찌: 국어 (2명)</span>
+</span></code></pre></div>
+
+> `float('inf')`는 "무한대"를 뜻합니다. 어떤 숫자와 비교해도 항상 크기 때문에, 최솟값 초기값으로 적합합니다.
+
+</details>
+
+<hr />
+<p><strong>문제 6.</strong> <code>survey_data</code>에 새로운 항목 <code>"혈액형"</code>을 추가하고, 혈액형별 분포를 출력하는 코드를 작성하세요. (데이터는 자유롭게 만드세요)</p>
+<details>
+<summary>💡 정답 보기 (예시)</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># 혈액형 데이터 추가</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">blood_types</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;AB&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>               <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;AB&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="s2">&quot;AB&quot;</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="s2">&quot;O&quot;</span><span class="p">]</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">survey_data</span><span class="p">)):</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>    <span class="n">survey_data</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">&quot;혈액형&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">blood_types</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="c1"># 혈액형 집계</span>
+</span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="n">blood_count</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="s2">&quot;혈액형&quot;</span><span class="p">)</span>
+</span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== 혈액형 분포 ===&quot;</span><span class="p">)</span>
+</span><span id="__span-31-11"><a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="k">for</span> <span class="n">blood</span><span class="p">,</span> <span class="n">num</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">blood_count</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+</span><span id="__span-31-12"><a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">blood</span><span class="si">}</span><span class="s2">형: </span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">명&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h2 id="_12">🔗 정리하기: 이번 장에서 배운 핵심<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>📌 <strong>정리하기:</strong></p>
+<p><strong>1. 딕셔너리 리스트</strong> — 설문 데이터처럼 여러 항목을 가진 데이터를 구조화하는 최적의 방법</p>
+<p><strong>2. 빈도 집계 패턴</strong> — 빈 딕셔너리 + 반복문 + <code>if/else</code>로 각 항목의 등장 횟수를 세는 핵심 패턴</p>
+<p><strong>3. 함수로 정리</strong> — 분석 로직을 함수로 분리하면 재사용·가독성·유지보수 모두 좋아짐</p>
+<p><strong>4. 최댓값 찾기</strong> — 빈도 딕셔너리에서 가장 큰(또는 작은) 값을 찾는 패턴</p>
+</blockquote>
+<div class="mermaid">flowchart LR
+    subgraph "🧩 이번 장에서 조합한 개념들"
+        A["변수"] --&gt; B["리스트"]
+        B --&gt; C["딕셔너리"]
+        C --&gt; D["딕셔너리 리스트&lt;br/&gt;(데이터 구조화)"]
+        E["조건문"] --&gt; F["빈도 집계&lt;br/&gt;(패턴)"]
+        G["반복문"] --&gt; F
+        F --&gt; H["함수&lt;br/&gt;(정리·재사용)"]
+        D --&gt; H
+    end</div>
+<hr />
+<h2 id="_13">🚀 더 해보기<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>이번 프로젝트를 완성한 여러분, 축하합니다! 🎉 아래 도전 과제로 더 발전시켜보세요.</p>
+<h3 id="1_2">도전 1: 사용자 입력 받기 (⭐)<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
+<p><code>input()</code> 함수를 사용하여 사용자가 원하는 항목을 입력하면 해당 항목의 분석 결과를 출력하도록 만들어보세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># 힌트</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">search_key</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;분석할 항목을 입력하세요 (과목/취미/진로): &quot;</span><span class="p">)</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">survey_data</span><span class="p">,</span> <span class="n">search_key</span><span class="p">)</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="c1"># ... 결과 출력</span>
+</span></code></pre></div>
+<h3 id="2_2">도전 2: 교차 분석 (⭐⭐)<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h3>
+<p>"수학을 좋아하는 학생들이 가장 선호하는 취미는?"처럼 <strong>두 항목을 연결</strong>하여 분석해보세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># 힌트: 먼저 수학을 좋아하는 학생만 필터링한 뒤, 그 학생들의 취미를 집계</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="n">math_students</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">survey_data</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">&quot;과목&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;수학&quot;</span><span class="p">]</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="n">hobby_of_math</span> <span class="o">=</span> <span class="n">count_responses</span><span class="p">(</span><span class="n">math_students</span><span class="p">,</span> <span class="s2">&quot;취미&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="3_1">도전 3: 파일에서 데이터 읽기 (⭐⭐⭐)<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<p>지금은 코드 안에 데이터를 직접 작성했지만, 실제로는 파일에서 읽어오는 경우가 많습니다. 텍스트 파일이나 CSV 파일에서 데이터를 읽어오는 방법을 도전해보세요. (이 내용은 이후 챕터에서 다룹니다!)</p>
+<hr />
+<h2 id="_14">🔗 다음 장으로<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p>이번 장에서는 <strong>설문조사 분석기</strong>를 만들며 파이썬 기초 문법을 종합 실습했습니다. 데이터를 구조화하고, 반복·조건으로 분석하고, 함수로 깔끔하게 정리하는 경험을 했죠.</p>
+<p>다음 장 <strong>종합 실습 ②</strong>에서는 또 다른 미니 프로젝트를 통해 실력을 한층 더 다집니다. 이번에 익힌 패턴들이 다른 상황에서도 그대로 적용되는 것을 경험하게 될 것입니다. 🚀</p>
+<blockquote>
+<p>💪 <strong>자기 점검 체크리스트 (돌아가서 체크해보세요!):</strong>
+- [ ] 리스트와 딕셔너리를 조합하여 설문 데이터를 구조화할 수 있다
+- [ ] 반복문과 조건문을 활용하여 항목별 빈도를 집계할 수 있다
+- [ ] 함수를 사용하여 분석 코드를 정리하고 재사용할 수 있다
+- [ ] 지금까지 배운 변수·리스트·딕셔너리·조건문·반복문·함수를 하나의 프로젝트에서 종합할 수 있다</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+    
+  </body>
+</html>

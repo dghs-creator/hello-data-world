@@ -1,0 +1,3443 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="복잡한 수식 대신 실생활 데이터로 인사이트를 발견하는 눈을 키우는, 고등학생을 위한 데이터 분석 입문 교육자료입니다. 코딩 경험이 전혀 없는 학생도 구글 코랩에서 직접 실습하며 단계적으로 데이터 분석 역량을 쌓아갈 수 있도록 설계되었습니다.">
+      
+      
+        <meta name="author" content="Created with EduFlow">
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../chapter02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>데이터, 이미 우리 곁에 있다 - Hello Data World</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-01" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Hello Data World" class="md-header__button md-logo" aria-label="Hello Data World" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hello Data World
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              데이터, 이미 우리 곁에 있다
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter10/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter12/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter16/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter19/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Hello Data World" class="md-nav__button md-logo" aria-label="Hello Data World" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hello Data World
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - [1권] Part 1. 데이터의 세계에 오신 것을 환영합니다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터, 이미 우리 곁에 있다
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터, 이미 우리 곁에 있다
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 왜 이걸 배우나요?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 데이터(Data)는 어디에나 있다 🌍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 1: 데이터(Data)는 어디에나 있다 🌍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 데이터 vs 정보 — 무엇이 다를까? 🔍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 2: 데이터 vs 정보 — 무엇이 다를까? 🔍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 3: 데이터 분석은 왜 중요할까? 🚀
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 3: 데이터 분석은 왜 중요할까? 🚀">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 4: 데이터를 다루는 도구 — 파이썬과의 첫 만남 🐍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 4: 데이터를 다루는 도구 — 파이썬과의 첫 만남 🐍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기: "나의 하루"를 데이터로 기록해보자
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기: &#34;나의 하루&#34;를 데이터로 기록해보자">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 나의 하루 활동을 데이터로 만들기 📋
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 데이터에서 기본 정보 추출하기 🔍
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 활동을 분류해서 더 깊은 정보 얻기 🧩
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 데이터를 시각화해서 한눈에 보기 📊
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 데이터에서 인사이트 도출하기 💡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: 전체 흐름 돌아보기 🔄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 전체 코드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 자주 하는 실수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 자주 하는 실수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 1: 데이터와 정보를 혼동하기 😵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 2: 리스트의 길이가 맞지 않기 🔢
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 3: 모든 데이터가 숫자라고 생각하기 🔤
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-f-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 4: f-string에서 따옴표 빼먹기 📝
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 스스로 점검하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 스스로 점검하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제 ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제 ⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        심화 문제 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 더 해보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 더 해보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 1: 일주일 데이터 수집 프로젝트 📅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 2: 주변 데이터 발견하기 🔎
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 3: "데이터 → 정보" 변환 연습 🔄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔑 핵심 개념 요약
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 학습 목표 달성 체크
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구글 코랩, 나의 첫 번째 실험실
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터는 어떤 모습일까? — 데이터의 종류와 형태
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - [1권] Part 2. 파이썬 기초 — 데이터를 다루는 도구 익히기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형 — 데이터를 담는 상자
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트 — 데이터를 한 줄로 정리하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문 — 데이터로 판단하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문 — 데이터를 하나하나 살펴보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    딕셔너리 — 이름표가 있는 데이터 묶음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수 — 반복되는 작업을 한 방에!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 - [1권] Part 3. 파이썬 기초 종합 — 미니 프로젝트로 다지기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    종합 실습 ① — 우리 반 설문조사 분석기 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    종합 실습 ② — 나만의 영화 평점 분석기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - [2권] Part 4. pandas로 데이터 다루기 — 진짜 분석의 시작
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pandas 첫 만남 — 데이터를 표로 다루기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 선택과 필터링 — 원하는 것만 쏙 뽑기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 정렬과 그룹화 — 패턴을 발견하는 눈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSV 파일 불러오기 — 현실 세계의 데이터와 만나기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 - [2권] Part 5. 데이터 시각화 — 그래프로 이야기하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 번째 그래프 — 막대그래프와 선 그래프
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    다양한 그래프 — 데이터에 맞는 옷 입히기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pandas + matplotlib 콤보 — 실전 데이터 시각화
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 - [2권] Part 6. 미니 프로젝트 — 데이터로 세상에 질문하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 준비 — 좋은 질문이 좋은 분석을 만든다
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 실전 — 분석하고 시각화하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로젝트 마무리 — 나의 첫 데이터 스토리 발표하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 왜 이걸 배우나요?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 데이터(Data)는 어디에나 있다 🌍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 1: 데이터(Data)는 어디에나 있다 🌍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 데이터 vs 정보 — 무엇이 다를까? 🔍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 2: 데이터 vs 정보 — 무엇이 다를까? 🔍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 3: 데이터 분석은 왜 중요할까? 🚀
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 3: 데이터 분석은 왜 중요할까? 🚀">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 4: 데이터를 다루는 도구 — 파이썬과의 첫 만남 🐍
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개념 4: 데이터를 다루는 도구 — 파이썬과의 첫 만남 🐍">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 비유로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 예시로 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기: "나의 하루"를 데이터로 기록해보자
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기: &#34;나의 하루&#34;를 데이터로 기록해보자">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 나의 하루 활동을 데이터로 만들기 📋
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 데이터에서 기본 정보 추출하기 🔍
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 활동을 분류해서 더 깊은 정보 얻기 🧩
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 데이터를 시각화해서 한눈에 보기 📊
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 데이터에서 인사이트 도출하기 💡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: 전체 흐름 돌아보기 🔄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 전체 코드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 자주 하는 실수
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 자주 하는 실수">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 1: 데이터와 정보를 혼동하기 😵
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 2: 리스트의 길이가 맞지 않기 🔢
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 3: 모든 데이터가 숫자라고 생각하기 🔤
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-f-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실수 4: f-string에서 따옴표 빼먹기 📝
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 스스로 점검하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="✅ 스스로 점검하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기본 문제 ⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        응용 문제 ⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        심화 문제 ⭐⭐⭐
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 더 해보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚀 더 해보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 1: 일주일 데이터 수집 프로젝트 📅
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 2: 주변 데이터 발견하기 🔎
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도전 과제 3: "데이터 → 정보" 변환 연습 🔄
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔑 핵심 개념 요약
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 학습 목표 달성 체크
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-01">📖 Chapter 01. 데이터, 이미 우리 곁에 있다<a class="headerlink" href="#chapter-01" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Part 1. 데이터의 세계에 오신 것을 환영합니다 | 1차시</strong></p>
+</blockquote>
+<hr />
+<h2 id="_1">🎯 이 장에서 배우는 것<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>이 장을 마치면, 여러분은 다음을 할 수 있습니다.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 일상 속에서 데이터가 활용되는 사례를 3가지 이상 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 데이터(data)와 정보(information)의 차이를 구분하고 자신의 말로 정의할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 데이터 분석이 왜 중요한지 실생활 맥락에서 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 간단한 파이썬 코드로 자신의 하루를 데이터로 기록할 수 있다</li>
+</ul>
+<hr />
+<h2 id="_2">💡 왜 이걸 배우나요?<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>🤔 생각해보기</strong>: 오늘 아침에 일어나서 지금까지, 여러분은 몇 개의 데이터를 만들었을까요?</p>
+</blockquote>
+<p>아침에 스마트폰 알람을 끄는 순간, <strong>기상 시간 데이터</strong>가 기록됩니다. 등교하며 듣는 음악은 <strong>재생 기록 데이터</strong>가 됩니다. 학교 급식에서 어떤 반찬을 남겼는지도 <strong>음식 선호도 데이터</strong>입니다. 심지어 이 문장을 읽고 있는 지금 이 순간에도, 여러분의 기기에는 <strong>화면 사용 시간 데이터</strong>가 쌓이고 있습니다.</p>
+<p>우리는 이미 <strong>데이터의 바다</strong> 한가운데에 살고 있습니다. 다만, 그것을 '데이터'라고 인식하지 못했을 뿐이죠.</p>
+<p>이 장에서는 이미 우리 곁에 있는 데이터를 <strong>발견하는 눈</strong>을 갖게 될 것입니다. 데이터가 무엇이고, 어떻게 정보로 바뀌며, 왜 데이터 분석이 중요한지 — 이 세 가지를 확실히 잡고 가면, 앞으로의 모든 학습이 훨씬 수월해집니다.</p>
+<div class="mermaid">graph LR
+    A["🌅 아침 기상&lt;br/&gt;알람 시간 기록"] --&gt; B["🎵 등교길&lt;br/&gt;음악 재생 기록"]
+    B --&gt; C["🍚 점심시간&lt;br/&gt;급식 선호도"]
+    C --&gt; D["📱 방과후&lt;br/&gt;스크린타임"]
+    D --&gt; E["😴 취침&lt;br/&gt;수면 패턴"]
+
+    style A fill:#E8F5E9,stroke:#4CAF50
+    style B fill:#E3F2FD,stroke:#2196F3
+    style C fill:#FFF3E0,stroke:#FF9800
+    style D fill:#F3E5F5,stroke:#9C27B0
+    style E fill:#E0F2F1,stroke:#009688</div>
+<blockquote>
+<p>☝️ 우리의 평범한 하루가 이미 데이터의 연속이라는 것, 이제부터 하나씩 확인해봅시다.</p>
+</blockquote>
+<hr />
+<h2 id="_3">📚 핵심 개념<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1-data">개념 1: 데이터(Data)는 어디에나 있다 🌍<a class="headerlink" href="#1-data" title="Permanent link">&para;</a></h3>
+<h4 id="1">1. 비유로 시작<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
+<p>여러분의 방에 있는 <strong>서랍장</strong>을 떠올려 보세요.</p>
+<p>서랍 안에는 온갖 것들이 들어 있습니다. 볼펜 3자루, 지우개 1개, 영수증 5장, 동전 7개, 사탕 껍질 2개… 이것들은 정리되지 않은 채 그냥 쌓여 있는 <strong>날것 그대로의 재료</strong>입니다. 누군가가 "서랍에 뭐 있어?"라고 물으면 "잡동사니"라고 대답할 수도 있겠죠.</p>
+<p><strong>데이터(Data)</strong>는 바로 이 서랍 속 잡동사니와 같습니다. 아직 정리되지 않은, 가공되지 않은, 날것 그대로의 사실(fact)이나 수치(number)를 말합니다.</p>
+<h4 id="2">2. 정확한 정의<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>📌 알아보기: 데이터(Data)란?</strong></p>
+<p>관찰이나 측정을 통해 수집한 <strong>가공되지 않은 사실, 수치, 기호</strong>를 말합니다.
+'Data'는 라틴어 <strong>'datum'</strong>(주어진 것)의 복수형으로, 말 그대로 "주어진 것들"이라는 뜻입니다.</p>
+<p>데이터 자체만으로는 특별한 의미를 전달하지 못할 수 있지만, 이것이 모이고 정리되면 강력한 힘을 발휘합니다.</p>
+</blockquote>
+<h4 id="3">3. 예시로 확인<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<p>우리 주변의 데이터를 유형별로 살펴봅시다.</p>
+<p><strong>🔢 숫자 데이터</strong>
+- 오늘 기온: 24
+- 시험 점수: 85
+- 키: 168</p>
+<p><strong>📝 문자 데이터</strong>
+- 이름: 김하늘
+- 급식 메뉴: 김치볶음밥
+- 좋아하는 과목: 수학</p>
+<p><strong>🖼️ 미디어 데이터</strong>
+- 찍은 사진 파일
+- 녹음한 음성 메모
+- 촬영한 동영상</p>
+<p><strong>📍 위치 데이터</strong>
+- GPS 좌표: 37.5665, 126.9780
+- 자주 가는 편의점 주소</p>
+<blockquote>
+<p><strong>💡 핵심 포인트</strong>: "24"라는 숫자만 놓으면, 이것이 온도인지 나이인지 점수인지 알 수 없습니다. 이렇게 <strong>맥락 없이 존재하는 날것</strong>이 바로 데이터입니다.</p>
+</blockquote>
+<div class="mermaid">graph TB
+    subgraph 데이터의_종류
+        A["📊 데이터&lt;br/&gt;(Data)"]
+        B["🔢 숫자 데이터&lt;br/&gt;24, 85, 168..."]
+        C["📝 문자 데이터&lt;br/&gt;이름, 메뉴, 과목..."]
+        D["🖼️ 미디어 데이터&lt;br/&gt;사진, 영상, 음성..."]
+        E["📍 위치 데이터&lt;br/&gt;GPS 좌표, 주소..."]
+    end
+
+    A --&gt; B
+    A --&gt; C
+    A --&gt; D
+    A --&gt; E
+
+    style A fill:#FFECB3,stroke:#FFA000,stroke-width:2px
+    style B fill:#E3F2FD,stroke:#1976D2
+    style C fill:#E8F5E9,stroke:#388E3C
+    style D fill:#F3E5F5,stroke:#7B1FA2
+    style E fill:#FBE9E7,stroke:#D84315</div>
+<hr />
+<h3 id="2-vs">개념 2: 데이터 vs 정보 — 무엇이 다를까? 🔍<a class="headerlink" href="#2-vs" title="Permanent link">&para;</a></h3>
+<h4 id="1_1">1. 비유로 시작<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h4>
+<p><strong>편의점 알바생 민수</strong>의 이야기로 이해해봅시다.</p>
+<p>민수는 편의점에서 일하며 매일 팔린 물건을 기록합니다.</p>
+<ul>
+<li>월요일: 삼각김밥 12개, 우유 8개, 컵라면 15개</li>
+<li>화요일: 삼각김밥 10개, 우유 7개, 컵라면 18개</li>
+<li>수요일: 삼각김밥 14개, 우유 6개, 컵라면 20개</li>
+<li>목요일: 삼각김밥 11개, 우유 9개, 컵라면 22개</li>
+<li>금요일: 삼각김밥 13개, 우유 5개, 컵라면 25개</li>
+</ul>
+<p>이 숫자들은 <strong>데이터</strong>입니다. 그냥 기록된 숫자일 뿐이죠.</p>
+<p>그런데 민수가 이 데이터를 한번 들여다봤습니다. 그리고 이렇게 말했어요.</p>
+<blockquote>
+<p>"컵라면은 월요일부터 금요일까지 <strong>매일 판매량이 증가</strong>하고 있어요. 주말에 사람들이 몰리기 전에 <strong>컵라면 재고를 30개 이상 확보</strong>해야 해요!"</p>
+</blockquote>
+<p>이것이 바로 <strong>정보(Information)</strong>입니다. 데이터를 분석하고 해석해서 <strong>의미 있는 결론</strong>을 도출한 것이죠.</p>
+<h4 id="2_1">2. 정확한 정의<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>📌 알아보기: 정보(Information)란?</strong></p>
+<p>데이터를 <strong>수집, 정리, 분석, 해석</strong>하여 특정 목적에 맞게 가공한 결과물입니다.
+정보는 데이터와 달리 <strong>의사결정(decision-making)</strong>에 도움이 되는 의미를 가집니다.</p>
+<p>쉽게 말해, 데이터가 <strong>재료</strong>라면 정보는 <strong>요리된 음식</strong>입니다.</p>
+</blockquote>
+<h4 id="3_1">3. 예시로 확인<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h4>
+<div class="mermaid">graph LR
+    subgraph 데이터_영역["🥩 데이터 (날것의 재료)"]
+        D1["기온: 33도"]
+        D2["아이스크림&lt;br/&gt;판매: 200개"]
+        D3["기온: 15도"]
+        D4["아이스크림&lt;br/&gt;판매: 50개"]
+    end
+
+    PROCESS["⚙️ 분석·해석&lt;br/&gt;패턴 발견!"]
+
+    subgraph 정보_영역["🍽️ 정보 (의미 있는 결론)"]
+        I1["기온이 높을수록&lt;br/&gt;아이스크림이&lt;br/&gt;더 많이 팔린다"]
+        I2["33도 이상이면&lt;br/&gt;재고를 200개&lt;br/&gt;이상 준비하자"]
+    end
+
+    D1 --&gt; PROCESS
+    D2 --&gt; PROCESS
+    D3 --&gt; PROCESS
+    D4 --&gt; PROCESS
+    PROCESS --&gt; I1
+    PROCESS --&gt; I2
+
+    style PROCESS fill:#FFF9C4,stroke:#F9A825,stroke-width:2px
+    style D1 fill:#E3F2FD,stroke:#1565C0
+    style D2 fill:#E3F2FD,stroke:#1565C0
+    style D3 fill:#E3F2FD,stroke:#1565C0
+    style D4 fill:#E3F2FD,stroke:#1565C0
+    style I1 fill:#E8F5E9,stroke:#2E7D32
+    style I2 fill:#E8F5E9,stroke:#2E7D32</div>
+<p>좀 더 친숙한 예시들을 볼까요?</p>
+<p><strong>예시 ①: 스마트폰 스크린타임</strong>
+- <strong>데이터</strong>: 월요일 SNS 2시간, 유튜브 3시간, 게임 1시간
+- <strong>정보</strong>: "이번 주 하루 평균 스마트폰 사용 시간은 6시간이며, 유튜브에 가장 많은 시간을 쓰고 있다."</p>
+<p><strong>예시 ②: 학교 시험</strong>
+- <strong>데이터</strong>: 국어 85점, 수학 92점, 영어 78점, 과학 88점
+- <strong>정보</strong>: "전체 평균은 85.75점이고, 영어가 가장 약하므로 영어 공부에 집중할 필요가 있다."</p>
+<p><strong>예시 ③: 음악 스트리밍</strong>
+- <strong>데이터</strong>: 3월에 힙합 45곡, 발라드 30곡, 팝 25곡 재생
+- <strong>정보</strong>: "이 사용자는 힙합을 가장 선호하며, 비슷한 장르의 신곡을 추천하면 만족도가 높을 것이다."</p>
+<blockquote>
+<p><strong>🔑 정리하기</strong>: 데이터 → (수집·정리·분석·해석) → 정보</p>
+<p>핵심은 <strong>"의미 부여"</strong>입니다. 숫자에 맥락과 목적이 더해지면 정보가 됩니다.</p>
+</blockquote>
+<hr />
+<h3 id="3_2">개념 3: 데이터 분석은 왜 중요할까? 🚀<a class="headerlink" href="#3_2" title="Permanent link">&para;</a></h3>
+<h4 id="1_2">1. 비유로 시작<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h4>
+<p>여러분이 <strong>보물찾기 게임</strong>을 한다고 상상해보세요.</p>
+<ul>
+<li><strong>데이터 없이</strong>: 넓은 운동장을 아무 방향으로나 뛰어다니며 보물을 찾습니다. 운이 좋으면 찾고, 아니면 시간만 낭비하죠.</li>
+<li><strong>데이터 있이</strong>: "보물은 나무에서 10걸음 이내에 있다", "북쪽에 가까울수록 따뜻하다"는 단서(데이터)를 분석합니다. 훨씬 빠르게 보물을 찾을 수 있죠!</li>
+</ul>
+<p>데이터 분석은 <strong>"감(感)"이 아닌 "근거"로 판단하는 것</strong>입니다.</p>
+<h4 id="2_2">2. 정확한 정의<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>📌 알아보기: 데이터 분석(Data Analysis)이란?</strong></p>
+<p>데이터를 수집하고, 정리하고, 살펴보고, 해석하여 <strong>유용한 정보나 결론을 도출하는 과정</strong>입니다.
+이를 통해 현상을 이해하고, 패턴을 발견하고, 미래를 예측하며, 더 나은 의사결정을 할 수 있습니다.</p>
+</blockquote>
+<h4 id="3_3">3. 예시로 확인<a class="headerlink" href="#3_3" title="Permanent link">&para;</a></h4>
+<p><strong>🎵 스포티파이(Spotify) 연말 결산 — "Wrapped"</strong></p>
+<p>매년 12월, 스포티파이는 사용자에게 "올해 당신의 음악 취향"을 정리해줍니다. "가장 많이 들은 아티스트", "총 재생 시간", "가장 많이 들은 장르"… 이 모든 것은 1년간 쌓인 재생 기록 <strong>데이터를 분석</strong>한 결과입니다.</p>
+<p><strong>🎬 넷플릭스(Netflix) 추천 알고리즘</strong></p>
+<p>넷플릭스에서 "이 영화를 좋아하셨다면 이것도 좋아하실 거예요"라는 추천을 본 적 있나요? 넷플릭스는 여러분의 시청 기록, 평점, 시청 시간대 등의 데이터를 분석해서 취향에 맞는 콘텐츠를 추천합니다. 넷플릭스 시청의 약 <strong>80%가 이 추천 시스템</strong>을 통해 이루어진다고 합니다.</p>
+<p><strong>🏥 의료 분야의 데이터 분석</strong></p>
+<p>병원에서는 수많은 환자의 건강 데이터(혈압, 체온, 혈액 검사 결과 등)를 분석하여 질병을 조기에 발견합니다. 데이터 분석이 <strong>생명을 구하는</strong> 데에도 쓰이는 것이죠.</p>
+<p><strong>🚦 교통 데이터 분석</strong></p>
+<p>내비게이션 앱이 "이 길이 막혀요, 우회하세요"라고 알려주는 것도, 수많은 운전자의 위치 데이터와 속도 데이터를 실시간으로 분석한 결과입니다.</p>
+<div class="mermaid">graph TB
+    CENTER["🔍 데이터 분석의&lt;br/&gt;활용 분야"]
+
+    A["🎵 음악 스트리밍&lt;br/&gt;취향 분석 &amp; 추천"]
+    B["🎬 영상 플랫폼&lt;br/&gt;맞춤 콘텐츠 추천"]
+    C["🏥 의료&lt;br/&gt;질병 조기 발견"]
+    D["🚦 교통&lt;br/&gt;실시간 경로 안내"]
+    E["🛒 쇼핑&lt;br/&gt;맞춤 상품 추천"]
+    F["🌦️ 날씨&lt;br/&gt;기상 예보"]
+
+    CENTER --&gt; A
+    CENTER --&gt; B
+    CENTER --&gt; C
+    CENTER --&gt; D
+    CENTER --&gt; E
+    CENTER --&gt; F
+
+    style CENTER fill:#FFECB3,stroke:#FF8F00,stroke-width:3px
+    style A fill:#E3F2FD,stroke:#1976D2
+    style B fill:#FCE4EC,stroke:#C62828
+    style C fill:#E8F5E9,stroke:#2E7D32
+    style D fill:#FFF3E0,stroke:#EF6C00
+    style E fill:#F3E5F5,stroke:#7B1FA2
+    style F fill:#E0F7FA,stroke:#00838F</div>
+<blockquote>
+<p><strong>💡 핵심 포인트</strong>: 데이터 분석은 특정 전문가만의 영역이 아닙니다. 이미 우리 일상 곳곳에서 작동하고 있으며, 이 기술을 이해하면 세상을 보는 눈이 달라집니다.</p>
+</blockquote>
+<hr />
+<h3 id="4">개념 4: 데이터를 다루는 도구 — 파이썬과의 첫 만남 🐍<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h4 id="1_3">1. 비유로 시작<a class="headerlink" href="#1_3" title="Permanent link">&para;</a></h4>
+<p>데이터가 <strong>요리 재료</strong>이고, 정보가 <strong>완성된 요리</strong>라면, <strong>파이썬(Python)</strong>은 <strong>요리 도구(칼, 프라이팬, 오븐)</strong>에 해당합니다.</p>
+<p>좋은 재료가 있어도 도구가 없으면 요리를 할 수 없듯이, 데이터가 있어도 그것을 분석할 도구가 없으면 정보를 만들어낼 수 없습니다.</p>
+<h4 id="2_3">2. 정확한 정의<a class="headerlink" href="#2_3" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>📌 알아보기: 파이썬(Python)이란?</strong></p>
+<p>파이썬은 <strong>프로그래밍 언어</strong> 중 하나로, 읽고 쓰기가 쉬워 초보자에게 적합합니다.
+특히 <strong>데이터 분석, 인공지능, 웹 개발</strong> 등 다양한 분야에서 널리 사용됩니다.</p>
+<p>이름의 유래: 뱀이 아니라 영국의 코미디 프로그램 <strong>"Monty Python"</strong>에서 따온 것입니다! 🎭</p>
+</blockquote>
+<h4 id="3_4">3. 예시로 확인<a class="headerlink" href="#3_4" title="Permanent link">&para;</a></h4>
+<p>파이썬이 데이터 분석에 인기 있는 이유를 살펴봅시다.</p>
+<p><strong>✅ 문법이 직관적이다</strong> — 영어를 읽듯이 코드를 읽을 수 있습니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 영어처럼 읽히는 파이썬 코드</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;훌륭합니다!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>✅ 강력한 도구(라이브러리)가 풍부하다</strong> — 데이터 분석 전용 도구가 이미 잘 갖춰져 있습니다.</p>
+<p><strong>✅ 전 세계에서 가장 많이 사용된다</strong> — 모르는 것이 있으면 검색으로 쉽게 답을 찾을 수 있습니다.</p>
+<blockquote>
+<p><strong>🤔 생각해보기</strong>: 이 교재에서는 파이썬을 사용해 데이터를 다루는 방법을 배웁니다. 지금은 완벽히 이해하지 못해도 괜찮습니다. 하나씩 따라 하다 보면 어느새 자연스러워질 거예요!</p>
+</blockquote>
+<hr />
+<h2 id="_4">🔨 따라하기: "나의 하루"를 데이터로 기록해보자<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>이제 배운 개념을 직접 실습으로 확인해봅시다. 여러분의 하루를 데이터로 기록하고, 그 데이터에서 정보를 뽑아보는 활동입니다.</p>
+<blockquote>
+<p><strong>⚙️ 준비물</strong>: 파이썬 실행 환경 (Google Colab, VS Code, 혹은 온라인 파이썬 편집기 아무거나)</p>
+<p>아직 파이썬 설치가 안 되어 있다면? → 웹 브라우저에서 <strong>Google Colab</strong> (colab.research.google.com)에 접속하면 설치 없이 바로 코드를 실행할 수 있습니다!</p>
+</blockquote>
+<hr />
+<h3 id="step-1">Step 1: 나의 하루 활동을 데이터로 만들기 📋<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h3>
+<p>먼저, 오늘 하루(혹은 어제) 어떤 활동을 했는지 떠올려보세요. 그리고 각 활동에 <strong>시간(분 단위)</strong>을 기록합니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 🎯 나의 하루 데이터 만들기</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># 활동 이름과 소요 시간(분)을 기록합니다</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">activities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;식사&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">,</span> <span class="s2">&quot;운동&quot;</span><span class="p">,</span> <span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;기타&quot;</span><span class="p">]</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">minutes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 잘 기록되었는지 확인</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 나의 하루 데이터&quot;</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">activities</span><span class="p">)):</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">activities</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<blockquote>
+<p><strong>✏️ 직접 해보기</strong>: <code>activities</code>와 <code>minutes</code> 리스트의 값을 <strong>자신의 실제 하루</strong>에 맞게 수정해보세요!</p>
+</blockquote>
+<p><strong>실행 결과 예시:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>📊 나의 하루 데이터
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>==============================
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  수면: 420분
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  학교수업: 270분
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  식사: 60분
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  공부: 90분
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  운동: 30분
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  SNS: 60분
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  유튜브: 120분
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  게임: 40분
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>  기타: 70분
+</span></code></pre></div></p>
+<hr />
+<h3 id="step-2">Step 2: 데이터에서 기본 정보 추출하기 🔍<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h3>
+<p>이제 이 데이터를 분석해서 <strong>정보</strong>로 바꿔봅시다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 🔍 데이터에서 정보 추출하기</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># 1. 하루 총 시간 확인</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">total_minutes</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">total_hours</span> <span class="o">=</span> <span class="n">total_minutes</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;⏰ 하루 총 기록 시간: </span><span class="si">{</span><span class="n">total_minutes</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">total_hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nb">print</span><span class="p">()</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># 2. 가장 많은 시간을 쓴 활동 찾기</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">max_minutes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">max_index</span> <span class="o">=</span> <span class="n">minutes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">max_minutes</span><span class="p">)</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">max_activity</span> <span class="o">=</span> <span class="n">activities</span><span class="p">[</span><span class="n">max_index</span><span class="p">]</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📈 가장 많은 시간을 쓴 활동: </span><span class="si">{</span><span class="n">max_activity</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_minutes</span><span class="si">}</span><span class="s2">분)&quot;</span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="c1"># 3. 가장 적은 시간을 쓴 활동 찾기</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">min_minutes</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="n">min_index</span> <span class="o">=</span> <span class="n">minutes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">min_minutes</span><span class="p">)</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="n">min_activity</span> <span class="o">=</span> <span class="n">activities</span><span class="p">[</span><span class="n">min_index</span><span class="p">]</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📉 가장 적은 시간을 쓴 활동: </span><span class="si">{</span><span class="n">min_activity</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">min_minutes</span><span class="si">}</span><span class="s2">분)&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과 예시:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>⏰ 하루 총 기록 시간: 1160분 (19.3시간)
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>📈 가장 많은 시간을 쓴 활동: 수면 (420분)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>📉 가장 적은 시간을 쓴 활동: 운동 (30분)
+</span></code></pre></div></p>
+<blockquote>
+<p><strong>💡 알아보기: 여기서 일어난 변환</strong></p>
+<ul>
+<li><strong>데이터</strong>: 각 활동의 시간 숫자들 (420, 270, 60, 90, ...)</li>
+<li><strong>정보</strong>: "가장 많은 시간을 수면에 사용했고, 운동에 가장 적은 시간을 썼다"</li>
+</ul>
+<p>숫자(데이터)에 <strong>분석과 해석</strong>을 더하니 의미 있는 <strong>정보</strong>가 되었습니다!</p>
+</blockquote>
+<hr />
+<h3 id="step-3">Step 3: 활동을 분류해서 더 깊은 정보 얻기 🧩<a class="headerlink" href="#step-3" title="Permanent link">&para;</a></h3>
+<p>같은 데이터라도 <strong>다른 관점</strong>으로 보면 새로운 정보를 발견할 수 있습니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 🧩 활동을 카테고리로 분류하기</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># 각 활동의 카테고리 정의</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="s2">&quot;필수활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;식사&quot;</span><span class="p">],</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="s2">&quot;학습활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">],</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="s2">&quot;건강활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;운동&quot;</span><span class="p">],</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="s2">&quot;여가활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;기타&quot;</span><span class="p">]</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">}</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 카테고리별 시간 분석&quot;</span><span class="p">)</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">35</span><span class="p">)</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">acts</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="n">category_total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="k">for</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">:</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>        <span class="k">if</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">:</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>            <span class="n">idx</span> <span class="o">=</span> <span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>            <span class="n">category_total</span> <span class="o">+=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    <span class="n">hours</span> <span class="o">=</span> <span class="n">category_total</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="n">percentage</span> <span class="o">=</span> <span class="p">(</span><span class="n">category_total</span> <span class="o">/</span> <span class="n">total_minutes</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">category_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간) — </span><span class="si">{</span><span class="n">percentage</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="nb">print</span><span class="p">()</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">35</span><span class="p">)</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  전체 합계: </span><span class="si">{</span><span class="n">total_minutes</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">total_hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과 예시:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>📊 카테고리별 시간 분석
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>===================================
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  필수활동: 480분 (8.0시간) — 41.4%
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  학습활동: 360분 (6.0시간) — 31.0%
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  건강활동: 30분 (0.5시간) — 2.6%
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  여가활동: 290분 (4.8시간) — 25.0%
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>===================================
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>  전체 합계: 1160분 (19.3시간)
+</span></code></pre></div></p>
+<blockquote>
+<p><strong>🤔 생각해보기</strong>: 여러분의 결과에서 어떤 카테고리에 가장 많은 시간을 쓰고 있나요? 건강활동(운동)의 비율은 어떤가요? 이 숫자를 보고 "운동 시간을 좀 더 늘려야겠다"고 판단했다면, 그것이 바로 <strong>데이터 기반 의사결정</strong>입니다!</p>
+</blockquote>
+<hr />
+<h3 id="step-4">Step 4: 데이터를 시각화해서 한눈에 보기 📊<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h3>
+<p>숫자만으로는 감이 잘 안 올 때가 있습니다. <strong>시각화(Visualization)</strong>는 데이터를 그림으로 표현하여 패턴을 쉽게 파악하게 해줍니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># 📊 간단한 막대 그래프 만들기 (텍스트 기반)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 나의 하루 활동 시간 (막대 그래프)&quot;</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="c1"># 막대 1칸 = 30분</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">activities</span><span class="p">)):</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">bar_length</span> <span class="o">=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">//</span> <span class="mi">30</span>  <span class="c1"># 30분당 블록 1개</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">bar</span> <span class="o">=</span> <span class="s2">&quot;█&quot;</span> <span class="o">*</span> <span class="n">bar_length</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">activities</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">bar</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="nb">print</span><span class="p">()</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  (█ 1칸 = 30분)&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과 예시:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>📊 나의 하루 활동 시간 (막대 그래프)
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>==================================================
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  수면     | ██████████████ 420분
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  학교수업   | █████████ 270분
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  식사     | ██ 60분
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  공부     | ███ 90분
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>  운동     | █ 30분
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  SNS    | ██ 60분
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>  유튜브    | ████ 120분
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>  게임     | █ 40분
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  기타     | ██ 70분
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>  (█ 1칸 = 30분)
+</span></code></pre></div></p>
+<blockquote>
+<p><strong>💡 알아보기</strong>: 같은 데이터라도 숫자 나열과 그래프는 전달하는 느낌이 다릅니다. 그래프를 보면 "수면 시간이 압도적으로 길다"는 것이 <strong>한눈에</strong> 들어옵니다. 이것이 시각화의 힘입니다. 앞으로의 수업에서 더 멋진 그래프를 만드는 법을 배우게 됩니다!</p>
+</blockquote>
+<hr />
+<h3 id="step-5">Step 5: 데이터에서 인사이트 도출하기 💡<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h3>
+<p>마지막으로, 분석 결과를 종합하여 <strong>의미 있는 결론(인사이트)</strong>을 도출해봅시다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># 💡 데이터 기반 인사이트 도출하기</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;💡 나의 하루 분석 리포트&quot;</span><span class="p">)</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c1"># 여가활동 세부 분석</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">leisure_acts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">]</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">leisure_total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">for</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">leisure_acts</span><span class="p">:</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="k">if</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">:</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="n">idx</span> <span class="o">=</span> <span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="n">leisure_total</span> <span class="o">+=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">leisure_hours</span> <span class="o">=</span> <span class="n">leisure_total</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="c1"># 학습활동 세부 분석</span>
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="n">study_acts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">]</span>
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="n">study_total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="k">for</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">study_acts</span><span class="p">:</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="k">if</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">:</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>        <span class="n">idx</span> <span class="o">=</span> <span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">act</span><span class="p">)</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>        <span class="n">study_total</span> <span class="o">+=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="n">study_hours</span> <span class="o">=</span> <span class="n">study_total</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="c1"># 운동 시간</span>
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="n">exercise_idx</span> <span class="o">=</span> <span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;운동&quot;</span><span class="p">)</span>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="n">exercise_min</span> <span class="o">=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">exercise_idx</span><span class="p">]</span>
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📱 디지털 여가 시간: </span><span class="si">{</span><span class="n">leisure_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">leisure_hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📚 학습 시간: </span><span class="si">{</span><span class="n">study_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">study_hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;🏃 운동 시간: </span><span class="si">{</span><span class="n">exercise_min</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>
+</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- 인사이트 ---&quot;</span><span class="p">)</span>
+</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>
+</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="k">if</span> <span class="n">leisure_total</span> <span class="o">&gt;</span> <span class="n">study_total</span><span class="p">:</span>
+</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>    <span class="n">diff</span> <span class="o">=</span> <span class="n">leisure_total</span> <span class="o">-</span> <span class="n">study_total</span>
+</span><span id="__span-9-38"><a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;⚠️ 디지털 여가 시간이 학습 시간보다 </span><span class="si">{</span><span class="n">diff</span><span class="si">}</span><span class="s2">분 더 많습니다.&quot;</span><span class="p">)</span>
+</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   유튜브/SNS 시간을 30분만 줄이면 공부 시간을 늘릴 수 있어요!&quot;</span><span class="p">)</span>
+</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ 학습 시간이 디지털 여가 시간보다 많습니다. 잘하고 있어요!&quot;</span><span class="p">)</span>
+</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>
+</span><span id="__span-9-43"><a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a><span class="k">if</span> <span class="n">exercise_min</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;🏃 운동 시간이 </span><span class="si">{</span><span class="n">exercise_min</span><span class="si">}</span><span class="s2">분으로, 권장 시간(60분)보다 부족합니다.&quot;</span><span class="p">)</span>
+</span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   건강을 위해 하루 30분이라도 운동 시간을 추가해보세요!&quot;</span><span class="p">)</span>
+</span><span id="__span-9-46"><a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-9-47"><a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;💪 운동 시간이 충분합니다. 좋은 습관이에요!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과 예시:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>💡 나의 하루 분석 리포트
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>========================================
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>📱 디지털 여가 시간: 220분 (3.7시간)
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>📚 학습 시간: 360분 (6.0시간)
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>🏃 운동 시간: 30분
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>--- 인사이트 ---
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>✅ 학습 시간이 디지털 여가 시간보다 많습니다. 잘하고 있어요!
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>🏃 운동 시간이 30분으로, 권장 시간(60분)보다 부족합니다.
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>   건강을 위해 하루 30분이라도 운동 시간을 추가해보세요!
+</span></code></pre></div></p>
+<hr />
+<h3 id="step-6">Step 6: 전체 흐름 돌아보기 🔄<a class="headerlink" href="#step-6" title="Permanent link">&para;</a></h3>
+<p>지금까지 우리가 한 것을 정리해봅시다.</p>
+<div class="mermaid">graph LR
+    A["1️⃣ 데이터 수집&lt;br/&gt;활동과 시간 기록"] --&gt; B["2️⃣ 기본 분석&lt;br/&gt;최대/최소 찾기"]
+    B --&gt; C["3️⃣ 분류·정리&lt;br/&gt;카테고리별 합산"]
+    C --&gt; D["4️⃣ 시각화&lt;br/&gt;그래프로 표현"]
+    D --&gt; E["5️⃣ 인사이트 도출&lt;br/&gt;의미 있는 결론"]
+    E --&gt; F["6️⃣ 의사결정&lt;br/&gt;생활 개선 계획"]
+
+    style A fill:#E3F2FD,stroke:#1976D2
+    style B fill:#E8F5E9,stroke:#388E3C
+    style C fill:#FFF3E0,stroke:#EF6C00
+    style D fill:#F3E5F5,stroke:#7B1FA2
+    style E fill:#FFF9C4,stroke:#F9A825
+    style F fill:#FCE4EC,stroke:#C62828</div>
+<blockquote>
+<p><strong>🔑 정리하기</strong>: 이것이 바로 <strong>데이터 분석의 기본 흐름</strong>입니다!</p>
+<p>수집 → 분석 → 시각화 → 인사이트 → 의사결정</p>
+<p>앞으로 21차시에 걸쳐 이 흐름을 더 깊고 넓게 배우게 됩니다. 오늘은 그 첫 번째 발걸음을 내딛은 것입니다! 🎉</p>
+</blockquote>
+<hr />
+<h2 id="_5">📝 전체 코드<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>아래는 위의 모든 단계를 하나로 합친 전체 코드입니다. 복사해서 바로 실행할 수 있습니다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># ============================================</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># 📊 나의 하루를 데이터로 분석하기</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Chapter 01: 데이터, 이미 우리 곁에 있다</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># ============================================</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="c1"># ✏️ 여기를 자신의 하루에 맞게 수정하세요!</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="n">activities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;식사&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">,</span> <span class="s2">&quot;운동&quot;</span><span class="p">,</span> <span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;기타&quot;</span><span class="p">]</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">minutes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="c1"># ── Step 1: 데이터 확인 ──</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 나의 하루 데이터&quot;</span><span class="p">)</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">activities</span><span class="p">)):</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">activities</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="c1"># ── Step 2: 기본 정보 추출 ──</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="n">total_minutes</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="n">total_hours</span> <span class="o">=</span> <span class="n">total_minutes</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="n">max_minutes</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-11-21"><a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="n">max_activity</span> <span class="o">=</span> <span class="n">activities</span><span class="p">[</span><span class="n">minutes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">max_minutes</span><span class="p">)]</span>
+</span><span id="__span-11-22"><a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>
+</span><span id="__span-11-23"><a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="n">min_minutes</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span>
+</span><span id="__span-11-24"><a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="n">min_activity</span> <span class="o">=</span> <span class="n">activities</span><span class="p">[</span><span class="n">minutes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">min_minutes</span><span class="p">)]</span>
+</span><span id="__span-11-25"><a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a>
+</span><span id="__span-11-26"><a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">⏰ 하루 총 기록: </span><span class="si">{</span><span class="n">total_minutes</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">total_hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-27"><a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📈 최다 활동: </span><span class="si">{</span><span class="n">max_activity</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_minutes</span><span class="si">}</span><span class="s2">분)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-28"><a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📉 최소 활동: </span><span class="si">{</span><span class="n">min_activity</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">min_minutes</span><span class="si">}</span><span class="s2">분)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-29"><a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a>
+</span><span id="__span-11-30"><a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="c1"># ── Step 3: 카테고리별 분석 ──</span>
+</span><span id="__span-11-31"><a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-11-32"><a id="__codelineno-11-32" name="__codelineno-11-32" href="#__codelineno-11-32"></a>    <span class="s2">&quot;필수활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;식사&quot;</span><span class="p">],</span>
+</span><span id="__span-11-33"><a id="__codelineno-11-33" name="__codelineno-11-33" href="#__codelineno-11-33"></a>    <span class="s2">&quot;학습활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">],</span>
+</span><span id="__span-11-34"><a id="__codelineno-11-34" name="__codelineno-11-34" href="#__codelineno-11-34"></a>    <span class="s2">&quot;건강활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;운동&quot;</span><span class="p">],</span>
+</span><span id="__span-11-35"><a id="__codelineno-11-35" name="__codelineno-11-35" href="#__codelineno-11-35"></a>    <span class="s2">&quot;여가활동&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">,</span> <span class="s2">&quot;기타&quot;</span><span class="p">]</span>
+</span><span id="__span-11-36"><a id="__codelineno-11-36" name="__codelineno-11-36" href="#__codelineno-11-36"></a><span class="p">}</span>
+</span><span id="__span-11-37"><a id="__codelineno-11-37" name="__codelineno-11-37" href="#__codelineno-11-37"></a>
+</span><span id="__span-11-38"><a id="__codelineno-11-38" name="__codelineno-11-38" href="#__codelineno-11-38"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 카테고리별 분석&quot;</span><span class="p">)</span>
+</span><span id="__span-11-39"><a id="__codelineno-11-39" name="__codelineno-11-39" href="#__codelineno-11-39"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-11-40"><a id="__codelineno-11-40" name="__codelineno-11-40" href="#__codelineno-11-40"></a><span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">acts</span> <span class="ow">in</span> <span class="n">categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-11-41"><a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a>    <span class="n">cat_total</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a>    <span class="k">for</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">acts</span><span class="p">:</span>
+</span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a>        <span class="k">if</span> <span class="n">act</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">:</span>
+</span><span id="__span-11-44"><a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>            <span class="n">cat_total</span> <span class="o">+=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">act</span><span class="p">)]</span>
+</span><span id="__span-11-45"><a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a>    <span class="n">hours</span> <span class="o">=</span> <span class="n">cat_total</span> <span class="o">/</span> <span class="mi">60</span>
+</span><span id="__span-11-46"><a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a>    <span class="n">pct</span> <span class="o">=</span> <span class="p">(</span><span class="n">cat_total</span> <span class="o">/</span> <span class="n">total_minutes</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+</span><span id="__span-11-47"><a id="__codelineno-11-47" name="__codelineno-11-47" href="#__codelineno-11-47"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">cat_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간) — </span><span class="si">{</span><span class="n">pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+</span><span id="__span-11-48"><a id="__codelineno-11-48" name="__codelineno-11-48" href="#__codelineno-11-48"></a>
+</span><span id="__span-11-49"><a id="__codelineno-11-49" name="__codelineno-11-49" href="#__codelineno-11-49"></a><span class="c1"># ── Step 4: 시각화 ──</span>
+</span><span id="__span-11-50"><a id="__codelineno-11-50" name="__codelineno-11-50" href="#__codelineno-11-50"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 활동 시간 그래프&quot;</span><span class="p">)</span>
+</span><span id="__span-11-51"><a id="__codelineno-11-51" name="__codelineno-11-51" href="#__codelineno-11-51"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+</span><span id="__span-11-52"><a id="__codelineno-11-52" name="__codelineno-11-52" href="#__codelineno-11-52"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">activities</span><span class="p">)):</span>
+</span><span id="__span-11-53"><a id="__codelineno-11-53" name="__codelineno-11-53" href="#__codelineno-11-53"></a>    <span class="n">bar</span> <span class="o">=</span> <span class="s2">&quot;█&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">//</span> <span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-11-54"><a id="__codelineno-11-54" name="__codelineno-11-54" href="#__codelineno-11-54"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">activities</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">bar</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">minutes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span><span id="__span-11-55"><a id="__codelineno-11-55" name="__codelineno-11-55" href="#__codelineno-11-55"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  (█ 1칸 = 30분)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-56"><a id="__codelineno-11-56" name="__codelineno-11-56" href="#__codelineno-11-56"></a>
+</span><span id="__span-11-57"><a id="__codelineno-11-57" name="__codelineno-11-57" href="#__codelineno-11-57"></a><span class="c1"># ── Step 5: 인사이트 ──</span>
+</span><span id="__span-11-58"><a id="__codelineno-11-58" name="__codelineno-11-58" href="#__codelineno-11-58"></a><span class="n">leisure_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">a</span><span class="p">)]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;SNS&quot;</span><span class="p">,</span> <span class="s2">&quot;유튜브&quot;</span><span class="p">,</span> <span class="s2">&quot;게임&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">)</span>
+</span><span id="__span-11-59"><a id="__codelineno-11-59" name="__codelineno-11-59" href="#__codelineno-11-59"></a><span class="n">study_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">minutes</span><span class="p">[</span><span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">a</span><span class="p">)]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;학교수업&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">activities</span><span class="p">)</span>
+</span><span id="__span-11-60"><a id="__codelineno-11-60" name="__codelineno-11-60" href="#__codelineno-11-60"></a><span class="n">exercise_min</span> <span class="o">=</span> <span class="n">minutes</span><span class="p">[</span><span class="n">activities</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">&quot;운동&quot;</span><span class="p">)]</span>
+</span><span id="__span-11-61"><a id="__codelineno-11-61" name="__codelineno-11-61" href="#__codelineno-11-61"></a>
+</span><span id="__span-11-62"><a id="__codelineno-11-62" name="__codelineno-11-62" href="#__codelineno-11-62"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">💡 분석 리포트&quot;</span><span class="p">)</span>
+</span><span id="__span-11-63"><a id="__codelineno-11-63" name="__codelineno-11-63" href="#__codelineno-11-63"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+</span><span id="__span-11-64"><a id="__codelineno-11-64" name="__codelineno-11-64" href="#__codelineno-11-64"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  📱 디지털 여가: </span><span class="si">{</span><span class="n">leisure_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">leisure_total</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-65"><a id="__codelineno-11-65" name="__codelineno-11-65" href="#__codelineno-11-65"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  📚 학습: </span><span class="si">{</span><span class="n">study_total</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">study_total</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-66"><a id="__codelineno-11-66" name="__codelineno-11-66" href="#__codelineno-11-66"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  🏃 운동: </span><span class="si">{</span><span class="n">exercise_min</span><span class="si">}</span><span class="s2">분&quot;</span><span class="p">)</span>
+</span><span id="__span-11-67"><a id="__codelineno-11-67" name="__codelineno-11-67" href="#__codelineno-11-67"></a>
+</span><span id="__span-11-68"><a id="__codelineno-11-68" name="__codelineno-11-68" href="#__codelineno-11-68"></a><span class="k">if</span> <span class="n">leisure_total</span> <span class="o">&gt;</span> <span class="n">study_total</span><span class="p">:</span>
+</span><span id="__span-11-69"><a id="__codelineno-11-69" name="__codelineno-11-69" href="#__codelineno-11-69"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  ⚠️ 여가 시간 &gt; 학습 시간 (</span><span class="si">{</span><span class="n">leisure_total</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">study_total</span><span class="si">}</span><span class="s2">분 차이)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-70"><a id="__codelineno-11-70" name="__codelineno-11-70" href="#__codelineno-11-70"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-11-71"><a id="__codelineno-11-71" name="__codelineno-11-71" href="#__codelineno-11-71"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  ✅ 학습 시간이 여가 시간보다 많습니다!&quot;</span><span class="p">)</span>
+</span><span id="__span-11-72"><a id="__codelineno-11-72" name="__codelineno-11-72" href="#__codelineno-11-72"></a>
+</span><span id="__span-11-73"><a id="__codelineno-11-73" name="__codelineno-11-73" href="#__codelineno-11-73"></a><span class="k">if</span> <span class="n">exercise_min</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-11-74"><a id="__codelineno-11-74" name="__codelineno-11-74" href="#__codelineno-11-74"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  🏃 운동 부족! 현재 </span><span class="si">{</span><span class="n">exercise_min</span><span class="si">}</span><span class="s2">분 (권장: 60분 이상)&quot;</span><span class="p">)</span>
+</span><span id="__span-11-75"><a id="__codelineno-11-75" name="__codelineno-11-75" href="#__codelineno-11-75"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-11-76"><a id="__codelineno-11-76" name="__codelineno-11-76" href="#__codelineno-11-76"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  💪 운동 시간 충분합니다!&quot;</span><span class="p">)</span>
+</span><span id="__span-11-77"><a id="__codelineno-11-77" name="__codelineno-11-77" href="#__codelineno-11-77"></a>
+</span><span id="__span-11-78"><a id="__codelineno-11-78" name="__codelineno-11-78" href="#__codelineno-11-78"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">🎉 축하합니다! 첫 번째 데이터 분석을 완료했습니다!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="_6">⚠️ 자주 하는 실수<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="1_4">실수 1: 데이터와 정보를 혼동하기 😵<a class="headerlink" href="#1_4" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>잘못된 생각</strong>: "기온이 33도이면 아이스크림이 잘 팔린다"를 데이터라고 생각한다.</p>
+</blockquote>
+<p><strong>왜 틀렸나요?</strong>
+"33도"는 데이터이지만, "33도이면 아이스크림이 잘 팔린다"는 데이터를 해석한 <strong>정보</strong>입니다. 데이터에 분석과 맥락이 더해진 순간 정보가 됩니다.</p>
+<p><strong>이렇게 구분하세요</strong>: "이것을 보고 어떤 판단이나 행동을 할 수 있는가?" → <strong>Yes면 정보</strong>, <strong>No면 데이터</strong></p>
+<hr />
+<h3 id="2_4">실수 2: 리스트의 길이가 맞지 않기 🔢<a class="headerlink" href="#2_4" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># ❌ 잘못된 코드 - activities는 3개인데 minutes는 2개</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">activities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">,</span> <span class="s2">&quot;운동&quot;</span><span class="p">]</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">minutes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>  <span class="c1"># 🚨 하나가 빠졌다!</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># ✅ 올바른 코드 - 반드시 같은 개수로!</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">activities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;수면&quot;</span><span class="p">,</span> <span class="s2">&quot;공부&quot;</span><span class="p">,</span> <span class="s2">&quot;운동&quot;</span><span class="p">]</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">minutes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>  <span class="c1"># ✅ 3개로 맞춤</span>
+</span></code></pre></div>
+<p><strong>팁</strong>: 데이터를 기록할 때 <code>len()</code> 함수로 길이를 확인하는 습관을 들이세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">activities</span><span class="p">))</span>  <span class="c1"># 3</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">minutes</span><span class="p">))</span>     <span class="c1"># 3 ← 같아야 합니다!</span>
+</span></code></pre></div>
+<hr />
+<h3 id="3_5">실수 3: 모든 데이터가 숫자라고 생각하기 🔤<a class="headerlink" href="#3_5" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>잘못된 생각</strong>: 데이터는 항상 숫자이다.</p>
+</blockquote>
+<p><strong>아닙니다!</strong> 이름, 주소, 날씨 상태("맑음", "흐림"), 좋아하는 색상("파란색") 등 <strong>문자</strong>도 중요한 데이터입니다. 사진, 동영상, 음성도 모두 데이터입니다.</p>
+<hr />
+<h3 id="4-f-string">실수 4: f-string에서 따옴표 빼먹기 📝<a class="headerlink" href="#4-f-string" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># ❌ f를 빼먹으면 변수가 출력되지 않음</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;하늘&quot;</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;안녕하세요, </span><span class="si">{name}</span><span class="s2">님!&quot;</span><span class="p">)</span>  <span class="c1"># 출력: 안녕하세요, {name}님!</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># ✅ f를 반드시 붙여야 변수 값이 들어감</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;안녕하세요, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">님!&quot;</span><span class="p">)</span>  <span class="c1"># 출력: 안녕하세요, 하늘님!</span>
+</span></code></pre></div>
+<hr />
+<h2 id="_7">✅ 스스로 점검하기<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="_8">기본 문제 ⭐<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><strong>문제 1.</strong> 다음 중 <strong>데이터</strong>에 해당하는 것은 무엇이고, <strong>정보</strong>에 해당하는 것은 무엇인지 구분해보세요.</p>
+<ul>
+<li>(a) 오늘 최고 기온 28도</li>
+<li>(b) 이번 주는 지난주보다 평균 기온이 3도 높아서 여름옷을 준비해야 한다</li>
+<li>(c) 수학 시험 점수 92점</li>
+<li>(d) 3번 연속 수학 점수가 올랐으므로 현재 공부법이 효과적이다</li>
+<li>(e) 유튜브 시청 시간 2시간</li>
+<li>(f) 한 달간 유튜브 시청 시간이 매주 30분씩 증가하고 있어 시간 관리가 필요하다</li>
+</ul>
+<details>
+<summary>정답 확인하기 👀</summary>
+
+- **데이터**: (a), (c), (e) — 가공되지 않은 사실·수치
+- **정보**: (b), (d), (f) — 데이터를 분석하여 의미와 판단을 더한 것
+
+**구분 팁**: 정보에는 보통 "~이므로", "~해야 한다", "~보다", "~이 필요하다" 같은 **해석과 판단**이 포함됩니다.
+
+</details>
+
+<hr />
+<p><strong>문제 2.</strong> 다음 빈칸을 채워 코드를 완성하세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;사과&quot;</span><span class="p">,</span> <span class="s2">&quot;바나나&quot;</span><span class="p">,</span> <span class="s2">&quot;딸기&quot;</span><span class="p">,</span> <span class="s2">&quot;포도&quot;</span><span class="p">]</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">1800</span><span class="p">]</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># 가장 비싼 과일 찾기</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">max_price</span> <span class="o">=</span> <span class="n">_____</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">max_index</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">_____</span><span class="p">(</span><span class="n">max_price</span><span class="p">)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">max_fruit</span> <span class="o">=</span> <span class="n">fruits</span><span class="p">[</span><span class="n">_____</span><span class="p">]</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;가장 비싼 과일: </span><span class="si">{</span><span class="n">max_fruit</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_price</span><span class="si">}</span><span class="s2">원)&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<details>
+<summary>정답 확인하기 👀</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">max_price</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>          <span class="c1"># max() 함수로 최댓값 찾기</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">max_index</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">max_price</span><span class="p">)</span>  <span class="c1"># index()로 위치 찾기</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">max_fruit</span> <span class="o">=</span> <span class="n">fruits</span><span class="p">[</span><span class="n">max_index</span><span class="p">]</span>    <span class="c1"># 같은 위치의 과일 이름 가져오기</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;가장 비싼 과일: </span><span class="si">{</span><span class="n">max_fruit</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_price</span><span class="si">}</span><span class="s2">원)&quot;</span><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="c1"># 출력: 가장 비싼 과일: 딸기 (2000원)</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h3 id="_9">응용 문제 ⭐⭐<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><strong>문제 3.</strong> 아래 급식 만족도 데이터를 보고, 물음에 답하세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">menus</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;김치볶음밥&quot;</span><span class="p">,</span> <span class="s2">&quot;돈까스&quot;</span><span class="p">,</span> <span class="s2">&quot;비빔밥&quot;</span><span class="p">,</span> <span class="s2">&quot;카레&quot;</span><span class="p">,</span> <span class="s2">&quot;잔치국수&quot;</span><span class="p">]</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">satisfaction</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.2</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">]</span>  <span class="c1"># 5점 만점</span>
+</span></code></pre></div>
+<p><strong>(a)</strong> 가장 만족도가 높은 메뉴는?
+<strong>(b)</strong> 평균 만족도는?
+<strong>(c)</strong> 이 데이터로부터 어떤 <strong>정보</strong>를 도출할 수 있을까요? 한 문장으로 적어보세요.</p>
+<details>
+<summary>정답 확인하기 👀</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">menus</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;김치볶음밥&quot;</span><span class="p">,</span> <span class="s2">&quot;돈까스&quot;</span><span class="p">,</span> <span class="s2">&quot;비빔밥&quot;</span><span class="p">,</span> <span class="s2">&quot;카레&quot;</span><span class="p">,</span> <span class="s2">&quot;잔치국수&quot;</span><span class="p">]</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">satisfaction</span> <span class="o">=</span> <span class="p">[</span><span class="mf">4.2</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">]</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c1"># (a) 가장 만족도가 높은 메뉴</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="n">max_score</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">satisfaction</span><span class="p">)</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="n">best_menu</span> <span class="o">=</span> <span class="n">menus</span><span class="p">[</span><span class="n">satisfaction</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">max_score</span><span class="p">)]</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(a) 최고 만족 메뉴: </span><span class="si">{</span><span class="n">best_menu</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">max_score</span><span class="si">}</span><span class="s2">점)&quot;</span><span class="p">)</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="c1"># → 돈까스 (4.8점)</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="c1"># (b) 평균 만족도</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="n">avg</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">satisfaction</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">satisfaction</span><span class="p">)</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(b) 평균 만족도: </span><span class="si">{</span><span class="n">avg</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">점&quot;</span><span class="p">)</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="c1"># → 4.18점</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="c1"># (c) 정보 도출 예시:</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="c1"># &quot;돈까스와 카레의 만족도가 높으므로, 급식 메뉴에 이 두 가지를 자주 편성하면 </span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="c1">#  학생 만족도를 높일 수 있다.&quot;</span>
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h3 id="_10">심화 문제 ⭐⭐⭐<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><strong>문제 4.</strong> 여러분의 <strong>이번 주 스크린타임</strong> 데이터를 파이썬으로 기록하고, 다음 질문에 답하는 코드를 작성해보세요.</p>
+<ul>
+<li>이번 주 평균 스크린타임은?</li>
+<li>가장 많이 사용한 요일은?</li>
+<li>주중(월~금)과 주말(토~일) 평균을 비교하면?</li>
+</ul>
+<details>
+<summary>힌트 보기 💡</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;월&quot;</span><span class="p">,</span> <span class="s2">&quot;화&quot;</span><span class="p">,</span> <span class="s2">&quot;수&quot;</span><span class="p">,</span> <span class="s2">&quot;목&quot;</span><span class="p">,</span> <span class="s2">&quot;금&quot;</span><span class="p">,</span> <span class="s2">&quot;토&quot;</span><span class="p">,</span> <span class="s2">&quot;일&quot;</span><span class="p">]</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">screen_time</span> <span class="o">=</span> <span class="p">[</span><span class="mi">180</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">190</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">280</span><span class="p">]</span>  <span class="c1"># 분 단위</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="c1"># 전체 평균</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="n">avg_all</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">screen_time</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">screen_time</span><span class="p">)</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="c1"># 주중(0~4번 인덱스), 주말(5~6번 인덱스)</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="n">weekday</span> <span class="o">=</span> <span class="n">screen_time</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>  <span class="c1"># 월~금</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="n">weekend</span> <span class="o">=</span> <span class="n">screen_time</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span>  <span class="c1"># 토~일</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="n">avg_weekday</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weekday</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">weekday</span><span class="p">)</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="n">avg_weekend</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weekend</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">weekend</span><span class="p">)</span>
+</span></code></pre></div>
+
+</details>
+
+<details>
+<summary>정답 확인하기 👀</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;월&quot;</span><span class="p">,</span> <span class="s2">&quot;화&quot;</span><span class="p">,</span> <span class="s2">&quot;수&quot;</span><span class="p">,</span> <span class="s2">&quot;목&quot;</span><span class="p">,</span> <span class="s2">&quot;금&quot;</span><span class="p">,</span> <span class="s2">&quot;토&quot;</span><span class="p">,</span> <span class="s2">&quot;일&quot;</span><span class="p">]</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">screen_time</span> <span class="o">=</span> <span class="p">[</span><span class="mi">180</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">190</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">280</span><span class="p">]</span>  <span class="c1"># 분 단위, 자신의 값으로 수정!</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="c1"># 전체 평균</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="n">avg_all</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">screen_time</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">screen_time</span><span class="p">)</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📱 이번 주 평균 스크린타임: </span><span class="si">{</span><span class="n">avg_all</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">avg_all</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="c1"># 가장 많이 사용한 요일</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="n">max_time</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">screen_time</span><span class="p">)</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="n">max_day</span> <span class="o">=</span> <span class="n">days</span><span class="p">[</span><span class="n">screen_time</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">max_time</span><span class="p">)]</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📈 가장 많이 사용한 요일: </span><span class="si">{</span><span class="n">max_day</span><span class="si">}</span><span class="s2">요일 (</span><span class="si">{</span><span class="n">max_time</span><span class="si">}</span><span class="s2">분)&quot;</span><span class="p">)</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="c1"># 주중 vs 주말</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="n">weekday</span> <span class="o">=</span> <span class="n">screen_time</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="n">weekend</span> <span class="o">=</span> <span class="n">screen_time</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span>
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="n">avg_weekday</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weekday</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">weekday</span><span class="p">)</span>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="n">avg_weekend</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weekend</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">weekend</span><span class="p">)</span>
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>
+</span><span id="__span-21-20"><a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 주중 평균: </span><span class="si">{</span><span class="n">avg_weekday</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">avg_weekday</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-21-21"><a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 주말 평균: </span><span class="si">{</span><span class="n">avg_weekend</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">분 (</span><span class="si">{</span><span class="n">avg_weekend</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간)&quot;</span><span class="p">)</span>
+</span><span id="__span-21-22"><a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>
+</span><span id="__span-21-23"><a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a><span class="n">diff</span> <span class="o">=</span> <span class="n">avg_weekend</span> <span class="o">-</span> <span class="n">avg_weekday</span>
+</span><span id="__span-21-24"><a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">💡 주말이 주중보다 평균 </span><span class="si">{</span><span class="n">diff</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">분(</span><span class="si">{</span><span class="n">diff</span><span class="o">/</span><span class="mi">60</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">시간) 더 많습니다.&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+
+**출력:**
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>📱 이번 주 평균 스크린타임: 210분 (3.5시간)
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>📈 가장 많이 사용한 요일: 토요일 (300분)
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>📊 주중 평균: 178분 (3.0시간)
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>📊 주말 평균: 290분 (4.8시간)
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>💡 주말이 주중보다 평균 112분(1.9시간) 더 많습니다.
+</span></code></pre></div>
+
+</details>
+
+<hr />
+<h2 id="_11">🚀 더 해보기<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>여기까지 완료한 여러분, 대단합니다! 🎉 더 도전하고 싶다면 아래 활동을 해보세요.</p>
+<h3 id="1_5">도전 과제 1: 일주일 데이터 수집 프로젝트 📅<a class="headerlink" href="#1_5" title="Permanent link">&para;</a></h3>
+<p>오늘부터 7일간 자신의 하루를 기록해보세요.</p>
+<ul>
+<li>매일 같은 카테고리(수면, 공부, 운동, 여가 등)의 시간을 기록</li>
+<li>7일치 데이터를 모은 후, 요일별 패턴을 분석</li>
+<li>"나는 수요일에 가장 공부를 많이 하고, 토요일에 가장 게임을 많이 한다" 같은 <strong>정보</strong>를 도출</li>
+</ul>
+<h3 id="2_5">도전 과제 2: 주변 데이터 발견하기 🔎<a class="headerlink" href="#2_5" title="Permanent link">&para;</a></h3>
+<p>하루 동안 마주치는 <strong>데이터</strong>를 최대한 많이 찾아서 목록을 만들어보세요.</p>
+<ul>
+<li>예: 교실 온도계의 숫자, 급식 칼로리 표시, 버스 도착 예정 시간, 시험 평균 점수…</li>
+<li>최소 10개 이상 찾아보고, 각각이 <strong>어떤 정보</strong>로 변환될 수 있는지 적어보기</li>
+</ul>
+<h3 id="3_6">도전 과제 3: "데이터 → 정보" 변환 연습 🔄<a class="headerlink" href="#3_6" title="Permanent link">&para;</a></h3>
+<p>뉴스 기사에서 사용된 <strong>데이터와 정보</strong>를 찾아보세요.</p>
+<ul>
+<li>기사 속 숫자(데이터)를 밑줄 치기</li>
+<li>기자가 그 숫자로부터 도출한 결론(정보)을 찾기</li>
+<li>같은 데이터로 <strong>다른 정보</strong>를 도출할 수 있을지 생각해보기</li>
+</ul>
+<hr />
+<h2 id="_12">🔑 핵심 개념 요약<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<div class="mermaid">graph TB
+    subgraph 오늘_배운_핵심["📖 Chapter 01 핵심 요약"]
+        A["1️⃣ 데이터&lt;br/&gt;가공되지 않은&lt;br/&gt;날것의 사실·수치"]
+        B["2️⃣ 정보&lt;br/&gt;데이터를 분석·해석하여&lt;br/&gt;의미를 더한 결과"]
+        C["3️⃣ 데이터 분석&lt;br/&gt;데이터에서 유용한&lt;br/&gt;정보를 도출하는 과정"]
+        D["4️⃣ 파이썬&lt;br/&gt;데이터 분석을 위한&lt;br/&gt;프로그래밍 도구"]
+    end
+
+    A --&gt;|"수집·정리·분석·해석"| B
+    B --&gt;|"의사결정에 활용"| C
+    D --&gt;|"분석 도구로 활용"| C
+
+    style A fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style B fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px
+    style C fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px
+    style D fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px</div>
+<blockquote>
+<p><strong>📌 한 줄 정리</strong></p>
+<p><strong>데이터</strong>(날것의 재료)에 <strong>분석과 해석</strong>을 더하면 <strong>정보</strong>(의미 있는 결론)가 되고, 이 과정을 <strong>데이터 분석</strong>이라 하며, <strong>파이썬</strong>은 이를 위한 강력한 도구입니다.</p>
+</blockquote>
+<hr />
+<h2 id="_13">✅ 학습 목표 달성 체크<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>이 장을 마친 후, 다시 한번 확인해보세요.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 일상 속에서 데이터가 활용되는 사례를 3가지 이상 설명할 수 있다 → 스크린타임, 음악 스트리밍, 급식 만족도, 내비게이션, 넷플릭스 추천 등</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 데이터와 정보의 차이를 구분하고 자신의 말로 정의할 수 있다 → 데이터는 날것의 사실, 정보는 분석을 거친 의미 있는 결론</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 데이터 분석이 왜 중요한지 실생활 맥락에서 설명할 수 있다 → 감이 아닌 근거로 판단, 패턴 발견, 더 나은 의사결정</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 간단한 파이썬 코드로 자신의 하루를 데이터로 기록할 수 있다 → 따라하기 실습 완료!</li>
+</ul>
+<p>모두 체크되었나요? 그렇다면 다음 장으로 넘어갈 준비가 되었습니다! 🎉</p>
+<hr />
+<h2 id="_14">🔗 다음 장으로<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p>이번 장에서 우리는 데이터가 무엇인지, 정보와 어떻게 다른지, 왜 분석이 중요한지를 배웠습니다. 그리고 파이썬으로 직접 자신의 하루를 데이터로 기록하고 분석하는 첫 경험을 했습니다.</p>
+<p><strong>다음 장</strong>에서는 본격적으로 <strong>데이터의 종류와 형태</strong>를 더 깊이 살펴봅니다. 숫자 데이터와 문자 데이터는 어떻게 다르게 다루는지, 데이터를 체계적으로 정리하는 방법은 무엇인지 — 데이터 분석의 기초 체력을 기르는 시간이 될 것입니다. 💪</p>
+<blockquote>
+<p>**🌟</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+    
+  </body>
+</html>
